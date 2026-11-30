@@ -143,11 +143,13 @@
 
   .strip {
     flex-basis: 100%;
-  }}
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .tab,
   .tab::after,
   .partners {
     transition: none;
-  }}
+  }
+}

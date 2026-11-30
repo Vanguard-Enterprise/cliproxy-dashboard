@@ -147,7 +147,8 @@
 @media (max-width: 560px) {
   .tiles {
     grid-template-columns: minmax(0, 1fr);
-  }}
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .feature,

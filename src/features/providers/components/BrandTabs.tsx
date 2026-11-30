@@ -20,13 +20,7 @@ interface BrandTabsProps {
  * Brand strip: quiet underline tabs, brand colour only in the mark. The strip scrolls when
  * it overflows.
  */
-export function BrandTabs({
-  groups,
-  activeBrand,
-  onSelect,
-  tabId,
-  panelId,
-}: BrandTabsProps) {
+export function BrandTabs({ groups, activeBrand, onSelect, tabId, panelId }: BrandTabsProps) {
   const { t } = useTranslation();
   const stripRef = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState({ start: false, end: false });
@@ -129,7 +123,6 @@ export function BrandTabs({
           ];
         })}
       </div>
-
     </div>
   );
 }

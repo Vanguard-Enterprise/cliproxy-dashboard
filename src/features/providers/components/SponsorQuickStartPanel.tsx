@@ -106,7 +106,6 @@ export function SponsorQuickStartPanel({
     );
   }
 
-
   return (
     <section className={styles.panel} aria-labelledby={titleId}>
       <div className={styles.header}>

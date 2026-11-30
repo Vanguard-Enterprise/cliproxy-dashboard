@@ -631,7 +631,6 @@ export function AuthFilesPage() {
         onChange={handleFileChange}
       />
 
-
       <section className={styles.workbench} aria-label={t('auth_files.title_section')}>
         <ProviderTabs
           types={existingTypes}

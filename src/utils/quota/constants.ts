@@ -44,7 +44,11 @@ export const TYPE_COLORS: Record<string, TypeColorSet> = {
   },
   xai: {
     light: { bg: '#f3f4f6', text: '#111827', border: '1px solid #d1d5db' },
-    dark: { bg: 'color-mix(in srgb, #f9fafb 16%, transparent)', text: '#f9fafb', border: '1px solid #374151' },
+    dark: {
+      bg: 'color-mix(in srgb, #f9fafb 16%, transparent)',
+      text: '#f9fafb',
+      border: '1px solid #374151',
+    },
   },
   iflow: {
     light: { bg: '#f5e3fc', text: '#9025c8' },
@@ -60,7 +64,11 @@ export const TYPE_COLORS: Record<string, TypeColorSet> = {
   },
   unknown: {
     light: { bg: '#f0f0f0', text: '#666666', border: '1px dashed #999999' },
-    dark: { bg: 'color-mix(in srgb, #aaaaaa 16%, transparent)', text: '#aaaaaa', border: '1px dashed #666666' },
+    dark: {
+      bg: 'color-mix(in srgb, #aaaaaa 16%, transparent)',
+      text: '#aaaaaa',
+      border: '1px dashed #666666',
+    },
   },
 };
 

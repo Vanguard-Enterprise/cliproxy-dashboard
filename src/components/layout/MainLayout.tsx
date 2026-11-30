@@ -1049,9 +1049,7 @@ export function MainLayout() {
                 : t('common.disconnected_status')}
           </span>
           <span className="header-context-host">{formatHost(apiBase)}</span>
-          {serverVersion ? (
-            <span className="header-context-version">{serverVersion}</span>
-          ) : null}
+          {serverVersion ? <span className="header-context-version">{serverVersion}</span> : null}
         </div>
 
         <div className="header-actions floating-actions">

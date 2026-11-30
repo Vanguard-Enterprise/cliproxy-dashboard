@@ -394,7 +394,6 @@
 @media (prefers-reduced-motion: reduce) {
   .fieldsRoot :global(.input),
   .selectControl > button[aria-haspopup='listbox'],
-
   .fieldHighlightActive {
     animation: none;
     outline: 2px solid color-mix(in srgb, var(--text-primary) 32%, transparent);
