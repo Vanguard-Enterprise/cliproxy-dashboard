@@ -94,11 +94,18 @@
     "error_cors": "跨域请求被阻止，请检查服务器配置",
     "error_ssl": "SSL/TLS 证书验证失败",
     "title": "登录",
-    "subtitle": "使用配置中的管理密钥连接 CLI Proxy API。"
+    "subtitle": "使用配置中的管理密钥连接 CLI Proxy API。",
+    "session_sign_in": "使用 Pocket ID 登录",
+    "session_redirecting": "正在打开 Pocket ID...",
+    "session_subtitle": "使用 Pocket ID 账号登录，管理密钥只保存在服务器上。",
+    "session_divider": "或",
+    "use_management_key": "使用管理密钥",
+    "session_expired": "Pocket ID 会话已结束，请重新登录。"
   },
   "header": {
     "refresh_all": "刷新全部",
-    "logout": "退出登录"
+    "logout": "退出登录",
+    "signed_in_as": "已登录：{{email}}"
   },
   "connection": {
     "status": "连接状态:"

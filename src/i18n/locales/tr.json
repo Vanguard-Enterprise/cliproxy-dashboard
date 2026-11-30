@@ -94,11 +94,18 @@
     "error_cors": "Çapraz Kökenli İstek Engellendi. Sunucu Yapılandırmasını Kontrol Et",
     "error_ssl": "SSL/TLS Sertifika Doğrulaması Başarısız",
     "title": "Oturum aç",
-    "subtitle": "CLI Proxy API'ye yapılandırmadaki yönetim anahtarıyla bağlanın."
+    "subtitle": "CLI Proxy API'ye yapılandırmadaki yönetim anahtarıyla bağlanın.",
+    "session_sign_in": "Pocket ID ile oturum aç",
+    "session_redirecting": "Pocket ID açılıyor...",
+    "session_subtitle": "Pocket ID hesabınızla oturum açın. Yönetim anahtarı sunucuda kalır.",
+    "session_divider": "veya",
+    "use_management_key": "Yönetim anahtarını kullan",
+    "session_expired": "Pocket ID oturumunuz sona erdi. Devam etmek için yeniden oturum açın."
   },
   "header": {
     "refresh_all": "Tümünü Yenile",
-    "logout": "Çıkış"
+    "logout": "Çıkış",
+    "signed_in_as": "Oturum açan: {{email}}"
   },
   "connection": {
     "status": "Bağlantı Durumu:"

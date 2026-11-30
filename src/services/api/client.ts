@@ -4,7 +4,7 @@
  */
 
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
-import type { ApiClientConfig, ApiError } from '@/types';
+import type { ApiClientConfig, ApiError, AuthMode } from '@/types';
 import {
   BUILD_DATE_HEADER_KEYS,
   CPA_BUILD_DATE_HEADER_KEYS,
@@ -15,11 +15,21 @@ import {
 } from '@/utils/constants';
 import { computeApiUrl } from '@/utils/connection';
 import { parseApiErrorResponse } from './apiError';
+import { buildAuthHeaders } from './sessionGateway';
+
+/** The connection a request was sent under, so a late 401 is judged by its own mode. */
+interface RequestConnection {
+  authMode: AuthMode;
+  revision: number;
+}
+
+const requestConnections = new WeakMap<object, RequestConnection>();
 
 class ApiClient {
   private instance: AxiosInstance;
   private apiBase: string = '';
   private managementKey: string = '';
+  private authMode: AuthMode = 'key';
   private connectionRevision = 0;
 
   constructor(private readonly emitEvents: () => boolean = () => true) {
@@ -38,11 +48,19 @@ class ApiClient {
    */
   setConfig(config: ApiClientConfig): void {
     const apiBase = computeApiUrl(config.apiBase);
-    if (apiBase !== this.apiBase || config.managementKey !== this.managementKey) {
+    const authMode: AuthMode = config.authMode ?? 'key';
+    // Session mode never holds a key, even if a caller passes one.
+    const managementKey = authMode === 'session' ? '' : config.managementKey;
+    if (
+      apiBase !== this.apiBase ||
+      managementKey !== this.managementKey ||
+      authMode !== this.authMode
+    ) {
       this.connectionRevision += 1;
     }
     this.apiBase = apiBase;
-    this.managementKey = config.managementKey;
+    this.managementKey = managementKey;
+    this.authMode = authMode;
 
     if (config.timeout) {
       this.instance.defaults.timeout = config.timeout;
@@ -62,6 +80,7 @@ class ApiClient {
     const client = new ApiClient(() => this.connectionRevision === revision && isCurrent());
     client.apiBase = this.apiBase;
     client.managementKey = this.managementKey;
+    client.authMode = this.authMode;
     client.instance.defaults.timeout = this.instance.defaults.timeout;
     return client;
   }
@@ -126,10 +145,22 @@ class ApiClient {
       (config) => {
         // Set baseURL
         config.baseURL = this.apiBase;
+        requestConnections.set(config, {
+          authMode: this.authMode,
+          revision: this.connectionRevision,
+        });
 
-        // Add authorization header
-        if (this.managementKey) {
-          config.headers.Authorization = `Bearer ${this.managementKey}`;
+        // Key mode adds the bearer key. Session mode sends no key header, so the gateway
+        // routes the request through oauth2-proxy, which authenticates the same-origin cookie.
+        if (this.authMode === 'session') {
+          config.headers.delete('Authorization');
+          config.headers.delete('X-Management-Key');
+          config.withCredentials = true;
+        }
+        for (const [name, value] of Object.entries(
+          buildAuthHeaders(this.authMode, this.managementKey)
+        )) {
+          config.headers.set(name, value);
         }
 
         return config;
@@ -184,9 +215,20 @@ class ApiClient {
       apiError.details = responseData;
       apiError.data = responseData;
 
-      // Dispatch logout for unauthorized responses
-      if (this.emitEvents() && error.response?.status === 401) {
-        window.dispatchEvent(new Event('unauthorized'));
+      // Dispatch logout for unauthorized responses. The mode lets listeners tell a rejected key
+      // from an expired Pocket ID session. A 401 for a request sent under an earlier connection
+      // is stale and must not end the current one.
+      const sent = error.config ? requestConnections.get(error.config) : undefined;
+      if (
+        this.emitEvents() &&
+        error.response?.status === 401 &&
+        (!sent || sent.revision === this.connectionRevision)
+      ) {
+        window.dispatchEvent(
+          new CustomEvent('unauthorized', {
+            detail: { authMode: sent?.authMode ?? this.authMode },
+          })
+        );
       }
 
       return apiError;

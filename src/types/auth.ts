@@ -10,11 +10,17 @@ export interface LoginCredentials {
   rememberPassword?: boolean;
 }
 
+/** key: management key in the Authorization header. session: Pocket ID cookie, no key. */
+export type AuthMode = 'key' | 'session';
+
 // 认证状态
 export interface AuthState {
   isAuthenticated: boolean;
   apiBase: string;
   managementKey: string;
+  authMode: AuthMode;
+  /** Signed-in Pocket ID identity, only in session mode. */
+  sessionEmail: string | null;
   rememberPassword: boolean;
   serverVersion: string | null;
   serverBuildDate: string | null;

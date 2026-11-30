@@ -249,6 +249,98 @@ $field-radius: 6px;
     cursor: default;
     opacity: 1;
   }
+
+  // Outlined when Pocket ID sign-in is the primary action above the key form.
+  &[data-variant='secondary'] {
+    border: 1px solid var(--border-color);
+    background: var(--login-field-bg);
+    color: var(--text-primary);
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        border-color: var(--border-hover);
+        background: var(--login-hover-bg);
+      }
+    }
+  }
+}
+
+// Pocket ID sign-in: one primary action, then the key form behind a disclosure.
+.session {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  > [data-stagger] {
+    animation: fieldRise 200ms var(--ease-out-strong) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > [data-stagger] {
+      animation-name: fieldFade;
+      animation-duration: 200ms;
+    }
+  }
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-tertiary);
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+  }
+}
+
+.disclosure {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  color: var(--text-secondary);
+
+  svg {
+    transition: transform var(--dur-hover) var(--ease-out-strong);
+  }
+
+  &[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
 }
 
 @keyframes submitContentIn {

@@ -94,11 +94,18 @@
     "error_ssl": "Xác minh chứng chỉ SSL/TLS thất bại",
     "error_legacy_backend": "Backend này chấp nhận Management API v0 nhưng không cung cấp v8. Vui lòng nâng cấp CLIProxyAPI lên v8 hoặc mới hơn để sử dụng trang quản lý này.",
     "title": "Đăng nhập",
-    "subtitle": "Kết nối CLI Proxy API bằng khóa quản lý trong cấu hình."
+    "subtitle": "Kết nối CLI Proxy API bằng khóa quản lý trong cấu hình.",
+    "session_sign_in": "Đăng nhập bằng Pocket ID",
+    "session_redirecting": "Đang mở Pocket ID...",
+    "session_subtitle": "Đăng nhập bằng tài khoản Pocket ID. Khóa quản lý chỉ nằm trên máy chủ.",
+    "session_divider": "hoặc",
+    "use_management_key": "Dùng khóa quản lý",
+    "session_expired": "Phiên Pocket ID đã kết thúc. Hãy đăng nhập lại để tiếp tục."
   },
   "header": {
     "refresh_all": "Làm mới tất cả",
-    "logout": "Đăng xuất"
+    "logout": "Đăng xuất",
+    "signed_in_as": "Đã đăng nhập: {{email}}"
   },
   "connection": {
     "status": "Trạng thái kết nối:"

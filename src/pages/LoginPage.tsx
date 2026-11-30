@@ -14,11 +14,21 @@ import { isSupportedLanguage } from '@/utils/language';
 import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
 import type { ApiError } from '@/types';
 import { LegacyBackendError } from '@/services/api/legacyBackendProbe';
+import {
+  buildSignInUrl,
+  probeSessionGateway,
+  resolveLoginOffer,
+  type SessionGatewayState,
+} from '@/services/api/sessionGateway';
 import { LoginForm } from './login/LoginForm';
+import { SessionSignIn } from './login/SessionSignIn';
 import { resolveLoginRedirect } from '@/router/loginRedirect';
 import styles from './LoginPage.module.scss';
 
 export type LoginPhase = 'idle' | 'connecting' | 'success' | 'exiting';
+
+/** Whether the Pocket ID gateway answered yet; 'checking' renders no form to avoid a jump. */
+type GatewayView = SessionGatewayState | 'checking';
 
 /** 左上角品牌名：产品全称，所有语言下保持英文，不走 i18n */
 export const LOGIN_BRAND_NAME = 'CLI Proxy API Management Center';
@@ -101,7 +111,9 @@ export function LoginPage() {
   const setLanguage = useLanguageStore((state) => state.setLanguage);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const login = useAuthStore((state) => state.login);
+  const loginWithSession = useAuthStore((state) => state.loginWithSession);
   const restoreSession = useAuthStore((state) => state.restoreSession);
+  const sessionExpired = useAuthStore((state) => state.sessionExpired);
 
   const detectedBase = useMemo(() => detectApiBaseFromLocation(), []);
   // 首帧即用已保存的连接信息填好表单：没有可恢复会话时表单直接出现，不闪启动画面
@@ -122,6 +134,10 @@ export function LoginPage() {
   );
   const [autoLoginSuccess, setAutoLoginSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [gateway, setGateway] = useState<GatewayView>('checking');
+  const [keyFormOpen, setKeyFormOpen] = useState(false);
+  const [redirectingToSession, setRedirectingToSession] = useState(false);
+  const [sessionError, setSessionError] = useState('');
 
   const startReveal = useLoginTransitionStore((state) => state.startReveal);
   const exitTimersRef = useRef<number[]>([]);
@@ -179,10 +195,46 @@ export function LoginPage() {
           const elapsed = performance.now() - splashStartedAt;
           leaveTo(redirectTarget, Math.max(0, splashMin - elapsed));
         } else {
+          const stored = useAuthStore.getState();
+          // Pocket ID is only offered when the dashboard talks to its own origin.
+          const offerBase = stored.apiBase || detectedBase;
+          // Reuse the restore probe when it already ran, so a slow gateway is not waited on twice.
+          const probe =
+            resolveLoginOffer('signed-out', offerBase, detectedBase) === 'key-only'
+              ? 'unavailable'
+              : (stored.restoreGatewayProbe ?? (await probeSessionGateway()));
+          const offer = resolveLoginOffer(probe, offerBase, detectedBase);
+          // A 401 marks the session expired in the store; other failures are shown above
+          // the closed key form, since they are not key errors.
+          const showSessionFailure = (err: unknown) => {
+            if ((err as Partial<ApiError>)?.status !== 401) {
+              setSessionError(getLocalizedErrorMessage(err, t));
+            }
+          };
+          if (offer === 'auto-session' && stored.restoreSessionError) {
+            // The restore already tried this session and failed; offer the choice instead.
+            showSessionFailure(stored.restoreSessionError);
+            setGateway('signed-out');
+          } else if (offer === 'auto-session') {
+            setAutoLoading(true);
+            try {
+              if (await loginWithSession()) {
+                setAutoLoginSuccess(true);
+                const { splashMin } = getLoginTransitionTimings(prefersReducedMotion());
+                const elapsed = performance.now() - splashStartedAt;
+                leaveTo(redirectTarget, Math.max(0, splashMin - elapsed));
+                return;
+              }
+            } catch (err: unknown) {
+              showSessionFailure(err);
+            }
+            setGateway('signed-out');
+          } else {
+            setGateway(offer === 'offer-session' ? 'signed-out' : 'unavailable');
+          }
           // 按最新的已保存信息回填表单（restoreSession 可能迁移了旧版存储）。
           // 自动登录被 401 拒绝时全局会登出并清空存储，此时保留首帧填入的地址与密钥，
           // 用户修正后即可直接重试，自定义地址也不会丢失。
-          const stored = useAuthStore.getState();
           setApiBase((previous) => stored.apiBase || previous || detectedBase);
           setManagementKey((previous) => stored.managementKey || previous);
           setRememberPassword(
@@ -197,6 +249,14 @@ export function LoginPage() {
     init();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleSessionSignIn = useCallback(() => {
+    if (redirectingToSession) return;
+    setRedirectingToSession(true);
+    setSessionError('');
+    useAuthStore.setState({ sessionExpired: false });
+    window.location.assign(buildSignInUrl(window.location.pathname, redirectTarget));
+  }, [redirectTarget, redirectingToSession]);
 
   const handleSubmit = useCallback(async () => {
     if (phase !== 'idle') return;
@@ -242,6 +302,28 @@ export function LoginPage() {
   }
 
   const showSplash = autoLoading || autoLoginSuccess;
+  const offerSession = gateway === 'signed-out';
+  const keyForm = (
+    <LoginForm
+      apiBase={apiBase}
+      detectedBase={detectedBase}
+      editingBase={showCustomBase}
+      managementKey={managementKey}
+      showKey={showKey}
+      rememberPassword={rememberPassword}
+      loading={loading}
+      success={phase === 'success' || phase === 'exiting'}
+      error={error}
+      submitVariant={offerSession ? 'secondary' : 'primary'}
+      autoFocusKey={!offerSession}
+      onApiBaseChange={setApiBase}
+      onEditingBaseChange={setShowCustomBase}
+      onManagementKeyChange={setManagementKey}
+      onShowKeyChange={setShowKey}
+      onRememberPasswordChange={setRememberPassword}
+      onSubmit={handleSubmit}
+    />
+  );
 
   return (
     <div className={styles.container} data-phase={phase === 'exiting' ? 'exiting' : undefined}>
@@ -280,29 +362,28 @@ export function LoginPage() {
               <div className={styles.splashLoaderBar} />
             </div>
           </div>
-        ) : (
+        ) : gateway === 'checking' ? null : (
           <div className={styles.column}>
             <div className={styles.heading}>
               <h1 className={styles.title}>{t('login.title')}</h1>
-              <p className={styles.subtitle}>{t('login.subtitle')}</p>
+              <p className={styles.subtitle}>
+                {offerSession ? t('login.session_subtitle') : t('login.subtitle')}
+              </p>
             </div>
-            <LoginForm
-              apiBase={apiBase}
-              detectedBase={detectedBase}
-              editingBase={showCustomBase}
-              managementKey={managementKey}
-              showKey={showKey}
-              rememberPassword={rememberPassword}
-              loading={loading}
-              success={phase === 'success' || phase === 'exiting'}
-              error={error}
-              onApiBaseChange={setApiBase}
-              onEditingBaseChange={setShowCustomBase}
-              onManagementKeyChange={setManagementKey}
-              onShowKeyChange={setShowKey}
-              onRememberPasswordChange={setRememberPassword}
-              onSubmit={handleSubmit}
-            />
+            {offerSession ? (
+              <SessionSignIn
+                redirecting={redirectingToSession}
+                expired={sessionExpired}
+                error={sessionError}
+                keyFormOpen={keyFormOpen}
+                onSignIn={handleSessionSignIn}
+                onKeyFormOpenChange={setKeyFormOpen}
+              >
+                {keyForm}
+              </SessionSignIn>
+            ) : (
+              keyForm
+            )}
           </div>
         )}
       </main>
