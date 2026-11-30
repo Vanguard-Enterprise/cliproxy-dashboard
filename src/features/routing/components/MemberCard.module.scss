@@ -12,7 +12,7 @@
   height: 48px;
   padding: 0 6px 0 2px;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--bg-secondary);
   color: var(--text-primary);
   cursor: grab;
@@ -97,7 +97,7 @@
   background: var(--bg-primary);
   overflow: hidden;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
 
   img {
@@ -201,7 +201,7 @@
   max-width: 240px;
   padding: 4px;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--floating-surface);
   box-shadow: var(--floating-shadow);
   cursor: default;

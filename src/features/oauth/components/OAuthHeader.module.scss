@@ -1,49 +1,28 @@
 @use '../../../styles/mixins' as *;
 
-/* 与额度页/凭证库头部同语汇：紧排标题 / ▍mono 遥测 meta 行。 */
+/* Page header: title and one line of plain metadata on the left, actions on the right.
+ * Metadata stays neutral; only counts that need attention take a status color. */
 
 .header {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
+  @include page-header;
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(26px, 3.2vw, 30px);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  @include page-title;
 }
 
 .meta {
-  margin: 0;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  font-family: $font-mono;
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-
-  &::before {
-    content: '▍';
-    color: var(--viz-success);
-    font-size: 13px;
-    line-height: 1;
-    align-self: center;
-    margin-right: 1px;
-  }
+  @include page-meta;
 }
 
 .metaDot {
-  color: var(--text-quaternary);
-  user-select: none;
+  @include meta-separator;
+}
+
+.header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .metaWaiting {
@@ -57,18 +36,18 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--warning-color);
   animation: oauth-meta-breathe 1.6s ease-in-out infinite;
 }
 
 @keyframes oauth-meta-breathe {
   50% {
-    opacity: 0.3;
+    opacity: 0.35;
   }
 }
 
 .metaAdded {
-  color: var(--viz-success);
+  color: var(--success-color);
 }
 
 @media (prefers-reduced-motion: reduce) {

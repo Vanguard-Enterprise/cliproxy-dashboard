@@ -9,7 +9,7 @@
 /* ---------- 壳层：局部改写全局 modal 的头/体/脚与动效 ---------- */
 
 :global(.modal).dialog {
-  border-radius: 18px;
+  border-radius: 8px;
   transform-origin: 50% 45%;
 
   /* 全局 modal 是回弹放大 + 收缩到 0；这里换成 Premium 档：无回弹、退出更快 */
@@ -77,7 +77,7 @@
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--bg-secondary);
   color: var(--text-secondary);
@@ -99,7 +99,7 @@
 
 .headingTitle {
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -186,7 +186,7 @@
 
 .alert {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--viz-failure) 28%, transparent);
   background: color-mix(in srgb, var(--viz-failure) 8%, transparent);
   color: color-mix(in srgb, var(--viz-failure) 82%, var(--text-primary));
@@ -300,7 +300,7 @@
   gap: 6px;
   height: 38px;
   padding: 0 4px 0 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--bg-secondary);
   min-width: 0;
@@ -359,7 +359,7 @@
 
 .code {
   padding: 8px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px dashed var(--border-primary);
   background: var(--bg-secondary);
   font-family: $font-mono;
@@ -384,7 +384,7 @@
   min-width: 0;
   height: 36px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-family: $font-mono;
   font-size: 12px;
 
@@ -477,7 +477,7 @@
 @media (hover: hover) and (pointer: fine) {
   .primary:hover:not(:disabled) {
     background: color-mix(in srgb, var(--text-primary) 86%, var(--bg-secondary));
-    box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--text-primary) 45%, transparent);
+    box-shadow: none;
   }
 
   .secondary:hover:not(:disabled) {
@@ -634,7 +634,7 @@
 
 .resultTitle {
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
 }
@@ -691,7 +691,7 @@
 @media (hover: hover) and (pointer: fine) {
   :global(.modal).sponsorDialog .primary:hover:not(:disabled) {
     background: #{$sponsor-blue-strong-hover};
-    box-shadow: 0 10px 22px -10px sponsor-tint(70%);
+    box-shadow: none;
   }
 }
 

@@ -46,31 +46,27 @@ describe('dashboard', () => {
     expect(html).toContain(`hidden="">${i18n.t('dashboard.stat_provider_keys_hint')}</span>`);
     expect(html).toContain(`hidden="">${i18n.t('dashboard.stat_models_hint')}</span>`);
 
-    // Disconnected (no meters): every tile ends at its number, with no caption line under it.
+    // Disconnected (no meters): the requests tile plus four stat tiles, each ending at its number.
     const stats = stripSvg(sectionFrom(html, `aria-label="${i18n.t('dashboard.stats_aria')}"`));
     const tiles = stats.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
-    expect(tiles).toHaveLength(4);
+    expect(tiles).toHaveLength(5);
     for (const tile of tiles) expect(tile).toMatch(/<\/strong><\/article>$/);
   });
 
-  test('section headers are eyebrow + title, call-to-action cards are icon + title', async () => {
+  test('section headers are a plain title; no eyebrows or call-to-action card grid', async () => {
     await i18n.changeLanguage('en');
     const html = stripSvg(renderPage(DashboardPage));
-    for (const title of ['traffic_title', 'fleet_title', 'cta_title']) {
+    expect(html).toContain(`<h1`);
+    expect(html).toContain(`>${i18n.t('dashboard.page_title')}</h1>`);
+    for (const title of ['traffic_heading', 'fleet_heading']) {
       expect(html).toMatch(
-        new RegExp(
-          `<header[^>]*><span>[^<]*</span><h2>${i18n.t(`dashboard.${title}`)}</h2></header>`
-        )
+        new RegExp(`<header[^>]*><h2[^>]*>${i18n.t(`dashboard.${title}`)}</h2></header>`)
       );
     }
-    const ctas = sectionFrom(html, i18n.t('dashboard.cta_title')).match(/<a\b[\s\S]*?<\/a>/g) ?? [];
-    expect(ctas).toHaveLength(6);
-    for (const card of ctas) {
-      expect(card).toMatch(
-        /^<a[^>]*><span><svg\/><\/span><span>[^<]+<\/span><span aria-hidden="true">→<\/span><\/a>$/
-      );
-    }
-    expect(ctas[3]).toContain(`>${i18n.t('nav.quota_management')}</span>`);
+    // Navigation lives in the sidebar; the page keeps only its two header actions.
+    const links = html.match(/<a\b[^>]*href="[^"]*"/g) ?? [];
+    expect(links.some((link) => link.includes('/ai-providers'))).toBe(true);
+    expect(links.some((link) => link.includes('/system'))).toBe(false);
     expect(read('src/features/dashboard/DashboardPage.tsx')).not.toContain('description:');
   });
 });

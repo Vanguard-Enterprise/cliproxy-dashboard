@@ -247,7 +247,7 @@ $site-radius: 12px;
 .title {
   margin: 0;
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -443,17 +443,16 @@ $site-radius: 12px;
   border-radius: 50%;
   background: #{$sponsor-blue};
   color: #fff;
-  box-shadow: 0 8px 18px -10px sponsor-tint(90%);
+  box-shadow: none;
   transition: background-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   /* :has(.siteMain:hover)：悬停注册药丸时站点面保持不动，两个目标的反馈互不串扰 */
   .site:has(.siteMain:hover) {
-    transform: translateY(-1px);
     border-color: color-mix(in srgb, #{$sponsor-blue} 46%, var(--border-color));
     background: color-mix(in srgb, var(--bg-primary) 90%, transparent);
-    box-shadow: 0 14px 28px -20px sponsor-tint(80%);
+    box-shadow: none;
   }
 
   .site:has(.siteMain:hover) .trail {

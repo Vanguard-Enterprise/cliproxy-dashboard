@@ -1,10 +1,10 @@
-$field-height: 44px;
-$field-radius: 10px;
+$field-height: 36px;
+$field-radius: 6px;
 
 @keyframes fieldRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 2px, 0);
   }
   to {
     opacity: 1;
@@ -24,16 +24,10 @@ $field-radius: 10px;
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 
   > [data-stagger] {
-    animation: fieldRise 420ms var(--ease-out-strong) both;
-  }
-
-  @for $i from 1 through 4 {
-    > [data-stagger]:nth-child(#{$i}) {
-      animation-delay: #{180 + $i * 50}ms;
-    }
+    animation: fieldRise 200ms var(--ease-out-strong) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -47,7 +41,7 @@ $field-radius: 10px;
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .labelRow {
@@ -73,8 +67,8 @@ $field-radius: 10px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--text-primary);
-  opacity: 0.7;
+  color: var(--login-outline);
+  opacity: 0.9;
   cursor: pointer;
   border-radius: 4px;
   transition: opacity var(--dur-hover) ease;
@@ -100,7 +94,7 @@ $field-radius: 10px;
 .readout {
   width: 100%;
   height: $field-height;
-  padding: 0 14px;
+  padding: 0 10px;
   border-radius: $field-radius;
   border: 1px solid var(--border-color);
   background: var(--login-field-bg);
@@ -128,7 +122,7 @@ $field-radius: 10px;
     outline: none;
     border-color: var(--login-focus-border);
     background: var(--login-field-bg-focus);
-    box-shadow: 0 0 0 4px var(--login-focus-ring);
+    box-shadow: 0 0 0 3px var(--login-focus-ring);
   }
 
   &[aria-invalid='true'] {
@@ -139,7 +133,6 @@ $field-radius: 10px;
 .readout {
   display: flex;
   align-items: center;
-  border-color: transparent;
   background: var(--login-readout-bg);
   color: var(--text-secondary);
 }
@@ -168,13 +161,13 @@ $field-radius: 10px;
   position: absolute;
   top: 50%;
   right: 6px;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: transparent;
   color: var(--text-tertiary);
   cursor: pointer;
@@ -189,10 +182,6 @@ $field-radius: 10px;
       color: var(--text-primary);
       background: var(--login-hover-bg);
     }
-  }
-
-  &:active {
-    transform: translateY(-50%) scale(0.92);
   }
 
   &:focus-visible {
@@ -233,8 +222,7 @@ $field-radius: 10px;
   color: var(--login-submit-fg);
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 500;
   cursor: pointer;
   transition:
     transform var(--dur-press) var(--ease-out-strong),
@@ -245,10 +233,6 @@ $field-radius: 10px;
     &:hover:not(:disabled) {
       background: var(--login-submit-hover);
     }
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.98);
   }
 
   &:focus-visible {
@@ -270,12 +254,10 @@ $field-radius: 10px;
 @keyframes submitContentIn {
   from {
     opacity: 0;
-    filter: blur(2px);
     transform: translate3d(0, 2px, 0);
   }
   to {
     opacity: 1;
-    filter: blur(0);
     transform: translate3d(0, 0, 0);
   }
 }

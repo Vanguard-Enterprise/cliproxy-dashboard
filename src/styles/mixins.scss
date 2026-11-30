@@ -48,3 +48,140 @@
     outline-offset: 2px;
   }
 }
+
+// Keyboard focus ring shared by custom controls.
+@mixin focus-ring {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+// ---------- Page header vocabulary ----------
+// Feature headers (auth files, quota, providers, config, oauth) share one compact layout:
+// title + one line of plain metadata on the left, actions on the right.
+
+@mixin page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+@mixin page-title {
+  margin: 0;
+  font-size: $text-lg;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+@mixin page-meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-family: inherit;
+  font-size: $text-sm;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+// Separator between metadata items: a short vertical rule instead of a middle dot.
+@mixin meta-separator {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  overflow: hidden;
+  font-size: 0;
+  color: transparent;
+  background: var(--border-primary);
+  user-select: none;
+}
+
+@mixin action-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: $text-sm;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover) var(--ease-out-strong),
+    border-color var(--dur-hover) var(--ease-out-strong),
+    color var(--dur-hover) var(--ease-out-strong);
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin action-primary {
+  @include action-base;
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-contrast);
+
+  &:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+}
+
+@mixin action-secondary {
+  @include action-base;
+  background: var(--bg-primary);
+  border-color: var(--border-primary);
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    border-color: var(--border-hover);
+  }
+}
+
+@mixin action-ghost {
+  @include action-base;
+  background: transparent;
+  color: var(--text-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+}
+
+// Small uppercase-free section label used above groups of content.
+@mixin section-label {
+  margin: 0;
+  font-family: inherit;
+  font-size: $text-sm;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-secondary);
+}

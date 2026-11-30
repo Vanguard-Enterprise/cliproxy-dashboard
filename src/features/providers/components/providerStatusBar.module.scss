@@ -38,7 +38,7 @@
 .statusRate {
   font-family: $font-mono;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text-quaternary);
   min-width: 40px;
@@ -68,7 +68,7 @@
   gap: 2px;
   min-width: 150px;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--floating-surface);
   border: 1px solid var(--border-color);
   box-shadow: var(--floating-shadow);

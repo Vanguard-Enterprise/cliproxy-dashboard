@@ -1,59 +1,17 @@
 @use './login/palette' as *;
 
+/* Sign-in: a single bordered panel centered on the canvas, brand and language in a slim top bar. */
+
 .container {
   @include login-palette;
+
   position: relative;
-  display: flex;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background: var(--login-bg);
-  color: var(--text-primary);
-
-  // 移动端顶部点阵横幅的高度
-  --hero-band: clamp(200px, 38dvh, 340px);
-}
-
-.brandPanel {
-  position: relative;
-  flex: 1.15 1 0;
-  min-width: 0;
-  height: 100%;
-  overflow: hidden;
-
-  // 移动端：点阵收为页面顶部的横幅，铺在品牌栏之后、向下淡入底色，表单在其下方
-  @media (max-width: $breakpoint-mobile) {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 0;
-    height: var(--hero-band);
-    pointer-events: none;
-  }
-}
-
-.formPanel {
-  flex: 1 1 0;
-  min-width: min(400px, 100%);
-  max-width: 640px;
-  height: 100%;
-  min-height: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  // 列必须允许收缩到 0，否则长文案/固定宽度控件会把列撑出面板
-  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  padding: clamp(20px, 3.5vh, 36px) clamp(24px, 4vw, 56px);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-
-  @media (max-width: $breakpoint-mobile) {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
-    max-width: none;
-    padding: 20px 24px;
-  }
+  background: var(--login-bg);
+  color: var(--login-text);
 }
 
 @keyframes chromeFade {
@@ -66,37 +24,38 @@
 }
 
 .topBar {
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 32px;
-  animation: chromeFade 400ms ease 120ms both;
+  height: 56px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--login-border);
+  animation: chromeFade 200ms ease both;
 }
 
 .brandMark {
-  display: inline-flex;
-  flex: 1 1 auto;
+  display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--text-primary);
-  white-space: nowrap;
 }
 
 .brandName {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: var(--login-text);
 }
 
 .brandLogo {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: 4px;
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -106,13 +65,13 @@
 
   button[aria-haspopup] {
     justify-content: flex-end;
-    height: 32px;
-    padding: 0 10px;
+    height: 30px;
+    padding: 0 8px;
     border-color: transparent;
     background: transparent;
     box-shadow: none;
     color: var(--text-secondary);
-    font-size: 13px;
+    font-size: $text-sm;
     transition:
       color var(--dur-hover) ease,
       background-color var(--dur-hover) ease,
@@ -135,10 +94,9 @@
   }
 }
 
-// 下拉层挂在 body 上，需要单独带上登录页配色
+// The dropdown is portaled to body, so it carries the login palette itself.
 .languageDropdown {
   @include login-palette;
-  // Select 下拉层：底色取 --bg-primary，悬停/高亮取 --bg-secondary
   --bg-primary: var(--login-dropdown-bg);
   --bg-secondary: var(--login-dropdown-hover);
   border-color: var(--login-dropdown-border);
@@ -152,85 +110,64 @@
 }
 
 .main {
-  // 固定在 1fr 行：启动页不渲染顶栏时也能占满剩余高度
   grid-row: 2;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 0 32px;
+  justify-content: center;
+  padding: 32px 20px 12vh;
 }
 
-// 自动外边距在矮屏归零，避免居中内容向上溢出到不可滚动区域。
 .column {
   width: 100%;
-  max-width: 360px;
-  margin-block: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+  max-width: 380px;
+  padding: 24px;
+  border: 1px solid var(--login-border);
+  border-radius: 8px;
+  background: var(--login-panel-bg);
+  animation: chromeFade 200ms ease both;
 }
 
-@keyframes headingRise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
 }
 
 .title {
   margin: 0;
-  animation: headingRise 480ms var(--ease-out-strong) 160ms both;
-  font-size: clamp(26px, 2.2vw, 32px);
+  font-size: $text-lg;
+  line-height: 28px;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  color: var(--login-title);
 }
 
-@media (max-height: 680px) {
-  .column {
-    gap: 24px;
+.subtitle {
+  margin: 0;
+  font-size: $text-sm;
+  line-height: 1.5;
+  color: var(--login-text-muted);
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .topBar {
+    padding: 0 12px;
   }
 
   .main {
-    padding: 16px 0;
-  }
-}
-
-@media (max-height: 560px) {
-  .title {
-    font-size: 24px;
-  }
-}
-
-// 移动端：表单落在顶部点阵横幅下缘附近，点阵在标题之上，不压住输入区。
-// 放在矮屏规则之后以覆盖其 padding；极矮屏（<560px）直接从顶部排布，交给滚动兜底。
-@media (max-width: $breakpoint-mobile) and (min-height: 560px) {
-  .main {
-    padding-top: calc(var(--hero-band) - 128px);
-  }
-}
-
-@media (max-height: 440px) {
-  .formPanel {
-    padding-block: 12px;
-  }
-
-  .main {
-    padding: 8px 0;
+    justify-content: flex-start;
+    padding: 24px 12px;
   }
 
   .column {
-    gap: 16px;
+    padding: 20px;
   }
 }
 
-// 时长与 useLoginTransitionStore 的 exit 保持一致（320ms / 减少动效 150ms）
+// Durations match the exit timing in useLoginTransitionStore (320ms, 150ms with reduced motion).
 
 @keyframes exitToBase {
   to {
@@ -241,13 +178,11 @@
 @keyframes exitLift {
   to {
     opacity: 0;
-    filter: blur(4px);
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(0, -4px, 0);
   }
 }
 
 .container[data-phase='exiting'] {
-  .brandPanel,
   .topBar {
     animation: exitToBase 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
   }
@@ -257,22 +192,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .brandPanel,
     .topBar,
     .main > * {
       animation: exitToBase 150ms ease both;
     }
-  }
-}
-
-@keyframes splashEnter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -285,49 +208,44 @@
   }
 }
 
-// 在面板内垂直居中，底部留白略大使其视觉上稍偏上；矮屏时自动外边距归零。
 .splash {
-  margin-block: auto;
-  padding-bottom: 6vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   text-align: center;
-  animation: splashEnter 480ms var(--ease-out-strong) both;
+  animation: chromeFade 200ms ease both;
 }
 
 .splashLogo {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
   object-fit: cover;
 }
 
 .splashText {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
 .splashTitle {
   margin: 0;
-  font-size: 22px;
+  font-size: $text-md;
   font-weight: 600;
-  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
 .splashSubtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: $text-sm;
   color: var(--text-secondary);
 }
 
 .splashLoader {
   width: 120px;
   height: 2px;
-  margin-top: 4px;
   border-radius: $radius-full;
   background: var(--login-loader-track);
   overflow: hidden;
@@ -342,13 +260,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topBar,
-  .title,
-  .splash {
-    animation-name: chromeFade;
-    animation-duration: 200ms;
-  }
-
   .splashLoaderBar {
     width: 100%;
     animation: none;

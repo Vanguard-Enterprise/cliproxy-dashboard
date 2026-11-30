@@ -4,7 +4,7 @@
 
 .pageTitle {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0 0 $spacing-xl 0;
 }
@@ -32,15 +32,15 @@
 .aboutLogo {
   width: 108px;
   height: 108px;
-  border-radius: 26px;
+  border-radius: 8px;
   object-fit: cover;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  box-shadow: none;
 }
 
 .aboutTitle {
   width: min(100%, 920px);
   font-size: clamp(28px, 4.2vw, 44px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.12;
   color: var(--text-primary);
   letter-spacing: -0.02em;
@@ -84,9 +84,8 @@
     box-shadow 0.2s ease;
 
   &:hover {
-    transform: translateY(-1px);
     border-color: var(--primary-color);
-    box-shadow: 0 8px 18px rgba($primary-color, 0.18);
+    box-shadow: none;
   }
 
   &:active {
@@ -116,7 +115,7 @@
 
 .tileValue {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.25;
   word-break: break-word;
@@ -239,7 +238,6 @@
   &:hover {
     background-color: var(--bg-hover);
     border-color: var(--primary-color);
-    transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
@@ -289,13 +287,13 @@
   .aboutLogo {
     width: 92px;
     height: 92px;
-    border-radius: 22px;
+    border-radius: 8px;
   }
 
   .aboutTitle {
     width: min(100%, 24ch);
     font-size: clamp(22px, 6.6vw, 34px);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.18;
     letter-spacing: -0.012em;
   }

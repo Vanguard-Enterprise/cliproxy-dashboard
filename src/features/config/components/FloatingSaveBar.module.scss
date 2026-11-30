@@ -20,11 +20,10 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   padding: 10px 14px;
-  border-radius: 16px;
+  border-radius: 8px;
   --glass-blur: 14px;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-backdrop-filter);
   box-shadow: var(--shadow-lg);
 }
 
@@ -32,7 +31,7 @@
 .status {
   font-family: $font-mono;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   padding-right: 4px;
   min-width: 0;
@@ -99,9 +98,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .savePill:hover:not(:disabled) {
-    transform: translateY(-1px);
     background: color-mix(in srgb, var(--text-primary) 86%, var(--bg-secondary));
-    box-shadow: 0 12px 26px color-mix(in srgb, var(--text-primary) 22%, transparent);
+    box-shadow: none;
   }
 }
 
@@ -117,7 +115,7 @@
   border-radius: $radius-full;
   padding: 9px 12px;
   font-size: 12.5px;
-  font-weight: 550;
+  font-weight: 500;
   line-height: 1;
   transition:
     color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),

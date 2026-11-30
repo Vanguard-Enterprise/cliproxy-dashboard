@@ -20,7 +20,7 @@
   max-width: 340px;
   height: 34px;
   padding: 0 10px 0 32px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--bg-secondary);
   box-sizing: border-box;
@@ -133,7 +133,7 @@
   background: var(--bg-secondary);
   cursor: pointer;
   font-size: 12px;
-  font-weight: 550;
+  font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
   transition:
@@ -194,7 +194,7 @@
   gap: 6px;
   width: min(320px, calc(100vw - 32px));
   padding: 8px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--floating-surface);
   box-shadow: var(--floating-shadow);
@@ -273,7 +273,7 @@
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 12px;
-  font-weight: 550;
+  font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
 

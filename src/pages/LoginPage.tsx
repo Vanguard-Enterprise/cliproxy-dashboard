@@ -14,7 +14,6 @@ import { isSupportedLanguage } from '@/utils/language';
 import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
 import type { ApiError } from '@/types';
 import { LegacyBackendError } from '@/services/api/legacyBackendProbe';
-import { DotMatrixHero } from './login/DotMatrixHero';
 import { LoginForm } from './login/LoginForm';
 import { resolveLoginRedirect } from '@/router/loginRedirect';
 import styles from './LoginPage.module.scss';
@@ -246,70 +245,67 @@ export function LoginPage() {
 
   return (
     <div className={styles.container} data-phase={phase === 'exiting' ? 'exiting' : undefined}>
-      <div className={styles.brandPanel}>
-        <DotMatrixHero />
-      </div>
+      {/* The auto-login splash carries its own logo and name, so the top bar is skipped then. */}
+      {!showSplash && (
+        <header className={styles.topBar}>
+          <div className={styles.brandMark}>
+            <img src={INLINE_LOGO_JPEG} alt="" className={styles.brandLogo} />
+            <span className={styles.brandName} title={LOGIN_BRAND_NAME}>
+              {LOGIN_BRAND_NAME}
+            </span>
+          </div>
+          <Select
+            className={styles.languageSelect}
+            dropdownClassName={styles.languageDropdown}
+            dropdownMinWidth={LANGUAGE_DROPDOWN_MIN_WIDTH}
+            value={language}
+            options={languageOptions}
+            onChange={handleLanguageChange}
+            fullWidth={false}
+            size="sm"
+            ariaLabel={t('language.switch')}
+          />
+        </header>
+      )}
 
-      <div className={styles.formPanel}>
-        {/* 自动登录启动页自带大徽标与品牌名，此时不再渲染顶栏，避免重复 */}
-        {!showSplash && (
-          <header className={styles.topBar}>
-            <div className={styles.brandMark}>
-              <img src={INLINE_LOGO_JPEG} alt="" className={styles.brandLogo} />
-              <span className={styles.brandName} title={LOGIN_BRAND_NAME}>
-                {LOGIN_BRAND_NAME}
-              </span>
+      <main className={styles.main}>
+        {showSplash ? (
+          <div className={styles.splash} role="status" aria-live="polite">
+            <img src={INLINE_LOGO_JPEG} alt="" className={styles.splashLogo} />
+            <div className={styles.splashText}>
+              <h1 className={styles.splashTitle}>{t('splash.title')}</h1>
+              <p className={styles.splashSubtitle}>{t('splash.subtitle')}</p>
             </div>
-            <Select
-              className={styles.languageSelect}
-              dropdownClassName={styles.languageDropdown}
-              dropdownMinWidth={LANGUAGE_DROPDOWN_MIN_WIDTH}
-              value={language}
-              options={languageOptions}
-              onChange={handleLanguageChange}
-              fullWidth={false}
-              size="sm"
-              ariaLabel={t('language.switch')}
+            <div className={styles.splashLoader} aria-hidden="true">
+              <div className={styles.splashLoaderBar} />
+            </div>
+          </div>
+        ) : (
+          <div className={styles.column}>
+            <div className={styles.heading}>
+              <h1 className={styles.title}>{t('login.title')}</h1>
+              <p className={styles.subtitle}>{t('login.subtitle')}</p>
+            </div>
+            <LoginForm
+              apiBase={apiBase}
+              detectedBase={detectedBase}
+              editingBase={showCustomBase}
+              managementKey={managementKey}
+              showKey={showKey}
+              rememberPassword={rememberPassword}
+              loading={loading}
+              success={phase === 'success' || phase === 'exiting'}
+              error={error}
+              onApiBaseChange={setApiBase}
+              onEditingBaseChange={setShowCustomBase}
+              onManagementKeyChange={setManagementKey}
+              onShowKeyChange={setShowKey}
+              onRememberPasswordChange={setRememberPassword}
+              onSubmit={handleSubmit}
             />
-          </header>
+          </div>
         )}
-
-        <main className={styles.main}>
-          {showSplash ? (
-            <div className={styles.splash} role="status" aria-live="polite">
-              <img src={INLINE_LOGO_JPEG} alt="" className={styles.splashLogo} />
-              <div className={styles.splashText}>
-                <h1 className={styles.splashTitle}>{t('splash.title')}</h1>
-                <p className={styles.splashSubtitle}>{t('splash.subtitle')}</p>
-              </div>
-              <div className={styles.splashLoader} aria-hidden="true">
-                <div className={styles.splashLoaderBar} />
-              </div>
-            </div>
-          ) : (
-            <div className={styles.column}>
-              <h1 className={styles.title}>{t('splash.subtitle')}</h1>
-              <LoginForm
-                apiBase={apiBase}
-                detectedBase={detectedBase}
-                editingBase={showCustomBase}
-                managementKey={managementKey}
-                showKey={showKey}
-                rememberPassword={rememberPassword}
-                loading={loading}
-                success={phase === 'success' || phase === 'exiting'}
-                error={error}
-                onApiBaseChange={setApiBase}
-                onEditingBaseChange={setShowCustomBase}
-                onManagementKeyChange={setManagementKey}
-                onShowKeyChange={setShowKey}
-                onRememberPasswordChange={setRememberPassword}
-                onSubmit={handleSubmit}
-              />
-            </div>
-          )}
-        </main>
-      </div>
+      </main>
     </div>
   );
 }
