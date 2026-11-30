@@ -5,10 +5,6 @@ import { oauthApi } from '@/services/api/oauth';
 import en from '@/i18n/locales/en.json';
 import { createOAuthAttempts } from '@/features/oauth/oauthAttempts';
 import { OAUTH_PROVIDERS } from '@/features/oauth/providers';
-import {
-  KIMI_CHINESE_AFFILIATE_URL,
-  KIMI_INTERNATIONAL_AFFILIATE_URL,
-} from '@/features/providers/kimi';
 
 describe('Kimi regional login', () => {
   test('uses separate provider parameters and preserves cancellation', async () => {
@@ -43,23 +39,18 @@ describe('Kimi regional login', () => {
     }
   });
 
-  test('offers both tiles with site-specific registration links', () => {
+  test('offers both Kimi sites as device-code tiles without affiliate links', () => {
     const kimi = OAUTH_PROVIDERS.find((provider) => provider.id === 'kimi');
     const kimiAi = OAUTH_PROVIDERS.find((provider) => provider.id === 'kimi-ai');
     expect(kimi).toMatchObject({ flow: 'device', domain: 'kimi.com' });
     expect(kimiAi).toMatchObject({ flow: 'device', domain: 'kimi.ai' });
-    expect(kimi?.sponsor?.signUpUrl).toBe(KIMI_CHINESE_AFFILIATE_URL);
-    expect(kimiAi?.sponsor?.signUpUrl).toBe(KIMI_INTERNATIONAL_AFFILIATE_URL);
-    // 赞助商：两站排在画廊最前
-    expect(OAUTH_PROVIDERS.slice(0, 2).map((provider) => provider.id)).toEqual(['kimi', 'kimi-ai']);
-    expect(new URL(KIMI_CHINESE_AFFILIATE_URL).hostname).toBe('platform.kimi.com');
-    expect(new URL(KIMI_INTERNATIONAL_AFFILIATE_URL).hostname).toBe('platform.kimi.ai');
+    expect(JSON.stringify(OAUTH_PROVIDERS)).not.toContain('aff=');
   });
 
   test('every regional Kimi string has an international counterpart', () => {
     const messages = en.auth_login as Record<string, string>;
     for (const key of Object.keys(messages).filter((key) => key.startsWith('kimi_'))) {
-      if (key.startsWith('kimi_ai_') || key === 'kimi_sign_up_button') continue;
+      if (key.startsWith('kimi_ai_')) continue;
       expect(messages[key.replace('kimi_', 'kimi_ai_')]).toBeTruthy();
     }
   });

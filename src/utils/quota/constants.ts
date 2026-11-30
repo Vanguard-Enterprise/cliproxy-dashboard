@@ -8,59 +8,67 @@ import type { TypeColorSet } from '@/types';
 export const TYPE_COLORS: Record<string, TypeColorSet> = {
   qwen: {
     light: { bg: '#ede5fd', text: '#5530c7' },
-    dark: { bg: '#36208a', text: '#b5a3f0' },
+    dark: { bg: 'color-mix(in srgb, #b5a3f0 16%, transparent)', text: '#b5a3f0' },
   },
   gemini: {
     light: { bg: '#e3f2fd', text: '#1565c0' },
-    dark: { bg: '#0d47a1', text: '#64b5f6' },
+    dark: { bg: 'color-mix(in srgb, #64b5f6 16%, transparent)', text: '#64b5f6' },
   },
   aistudio: {
     light: { bg: '#f0f2f5', text: '#2f343c' },
-    dark: { bg: '#373c42', text: '#cfd3db' },
+    dark: { bg: 'color-mix(in srgb, #cfd3db 16%, transparent)', text: '#cfd3db' },
   },
   claude: {
     light: { bg: '#fbece4', text: '#c05621' },
-    dark: { bg: '#5e2c14', text: '#e8a882' },
+    dark: { bg: 'color-mix(in srgb, #e8a882 16%, transparent)', text: '#e8a882' },
   },
   codex: {
     light: { bg: '#eae7ff', text: '#3538d4' },
-    dark: { bg: '#262395', text: '#b5b0ff' },
+    dark: { bg: 'color-mix(in srgb, #b5b0ff 16%, transparent)', text: '#b5b0ff' },
   },
   devin: {
     light: { bg: '#e8f4ff', text: '#155e9b' },
-    dark: { bg: '#123b5d', text: '#8dc9f5' },
+    dark: { bg: 'color-mix(in srgb, #8dc9f5 16%, transparent)', text: '#8dc9f5' },
   },
   meta: {
     light: { bg: '#e3f2fd', text: '#1565c0' },
-    dark: { bg: '#0d47a1', text: '#64b5f6' },
+    dark: { bg: 'color-mix(in srgb, #64b5f6 16%, transparent)', text: '#64b5f6' },
   },
   kimi: {
     light: { bg: '#dce8ff', text: '#0560cf' },
-    dark: { bg: '#003880', text: '#70b5ff' },
+    dark: { bg: 'color-mix(in srgb, #70b5ff 16%, transparent)', text: '#70b5ff' },
   },
   antigravity: {
     light: { bg: '#e0f7fa', text: '#006064' },
-    dark: { bg: '#004d40', text: '#80deea' },
+    dark: { bg: 'color-mix(in srgb, #80deea 16%, transparent)', text: '#80deea' },
   },
   xai: {
     light: { bg: '#f3f4f6', text: '#111827', border: '1px solid #d1d5db' },
-    dark: { bg: '#111827', text: '#f9fafb', border: '1px solid #374151' },
+    dark: {
+      bg: 'color-mix(in srgb, #f9fafb 16%, transparent)',
+      text: '#f9fafb',
+      border: '1px solid #374151',
+    },
   },
   iflow: {
     light: { bg: '#f5e3fc', text: '#9025c8' },
-    dark: { bg: '#521490', text: '#d49cf5' },
+    dark: { bg: 'color-mix(in srgb, #d49cf5 16%, transparent)', text: '#d49cf5' },
   },
   vertex: {
     light: { bg: '#e4edfd', text: '#2b5fbc' },
-    dark: { bg: '#1a3d80', text: '#89b3f7' },
+    dark: { bg: 'color-mix(in srgb, #89b3f7 16%, transparent)', text: '#89b3f7' },
   },
   empty: {
     light: { bg: '#f5f5f5', text: '#616161' },
-    dark: { bg: '#424242', text: '#bdbdbd' },
+    dark: { bg: 'color-mix(in srgb, #bdbdbd 16%, transparent)', text: '#bdbdbd' },
   },
   unknown: {
     light: { bg: '#f0f0f0', text: '#666666', border: '1px dashed #999999' },
-    dark: { bg: '#3a3a3a', text: '#aaaaaa', border: '1px dashed #666666' },
+    dark: {
+      bg: 'color-mix(in srgb, #aaaaaa 16%, transparent)',
+      text: '#aaaaaa',
+      border: '1px dashed #666666',
+    },
   },
 };
 

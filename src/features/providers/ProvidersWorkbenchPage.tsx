@@ -113,10 +113,15 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
         : allGroups.filter((group) => group.id !== 'apikeyFun'),
     [allGroups, fixedBrand]
   );
-  // Every brand stays in the strip (regular providers first, quick-connect partners after).
+  // Regular providers always sit in the strip; relay services join once they are configured.
   const stripGroups = useMemo(() => {
     const { providers, quickFill } = partitionProviderGroups(groups);
-    return [...providers, ...quickFill];
+    return [
+      ...providers,
+      ...quickFill.filter(
+        (group) => group.resources.length > 0 || Boolean(group.nativeSections?.length)
+      ),
+    ];
   }, [groups]);
   const connectedGroups = useMemo(
     () => groups.filter((group) => group.resources.length > 0 || group.nativeSections?.length),
@@ -128,13 +133,6 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
       ? uiState.activeBrand
       : (connectedGroups[0]?.id ?? stripGroups[0]?.id ?? 'gemini'));
   const activeGroup = groups.find((group) => group.id === activeBrand) ?? groups[0] ?? null;
-  const partnerBrands = useMemo(
-    () =>
-      partitionProviderGroups(groups)
-        .quickFill.filter((group) => group.resources.length === 0)
-        .map((group) => group.id),
-    [groups]
-  );
   const activeFilterState = getProviderFilterState(uiState, activeBrand);
 
   const updateActiveFilterState = useCallback(
@@ -490,9 +488,6 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
             onSelect={selectBrand}
             tabId={tabId}
             panelId={panelId}
-            onAdd={openPicker}
-            partnerBrands={partnerBrands}
-            addDisabled={disableMutations}
           />
         ) : null}
         <BrandPanel

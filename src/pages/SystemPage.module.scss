@@ -1,61 +1,48 @@
+@use '../styles/mixins' as *;
+
 .container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   width: 100%;
 }
 
+.pageHeader {
+  @include page-header;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .pageTitle {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 $spacing-xl 0;
+  @include page-title;
+}
+
+.pageMeta {
+  @include page-meta;
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: $spacing-xl;
+  gap: 16px;
 }
 
 .aboutCard {
   overflow: hidden;
+  padding: 0;
 }
 
-.aboutHeader {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  gap: $spacing-md;
-  padding: $spacing-lg 0 $spacing-xl;
-}
-
-.aboutLogo {
-  width: 108px;
-  height: 108px;
-  border-radius: 26px;
-  object-fit: cover;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-}
-
-.aboutTitle {
-  width: min(100%, 920px);
-  font-size: clamp(28px, 4.2vw, 44px);
-  font-weight: 800;
-  line-height: 1.12;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-  text-align: center;
-  text-wrap: balance;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
+/* Version, server, build and connection as one bordered strip. */
 .aboutInfoGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $spacing-md;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
     grid-template-columns: 1fr;
   }
 }
@@ -63,40 +50,39 @@
 .infoTile {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-height: 120px;
-  padding: $spacing-md $spacing-lg;
-  border-radius: $radius-lg;
-  border: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--bg-secondary) 82%, transparent);
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-left: 1px solid var(--border-color);
+  border-radius: 0;
+  background: transparent;
   text-align: left;
+
+  &:first-child {
+    border-left: 0;
+  }
 }
 
 .tapTile {
-  border: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--bg-secondary) 82%, transparent);
   color: inherit;
-  padding: $spacing-md $spacing-lg;
+  font: inherit;
   cursor: pointer;
-  transition:
-    transform 0.18s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background-color var(--dur-hover) ease;
 
   &:hover {
-    transform: translateY(-1px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 18px rgba($primary-color, 0.18);
+    background: var(--bg-tertiary);
   }
 
-  &:active {
-    transform: translateY(0);
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: -2px;
   }
 }
 
 .tileLabel {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: $text-sm;
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
@@ -105,18 +91,18 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: $spacing-sm;
-  min-height: 40px;
+  min-height: 20px;
 }
 
 .tileAction {
   flex-shrink: 0;
   white-space: nowrap;
-  margin: -4px -8px 0 0;
+  margin: -6px -8px -6px 0;
 }
 
 .tileValue {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: $text-md;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.25;
   word-break: break-word;
@@ -124,26 +110,12 @@
 
 .tileSub {
   overflow-wrap: anywhere;
-  font-size: 12px;
-  color: var(--text-tertiary);
+  font-size: $text-xs;
+  color: var(--text-secondary);
   line-height: 1.4;
 }
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
-}
-
-.sectionTitle {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0 0 $spacing-md 0;
-}
-
 .sectionDescription {
-  font-size: 14px;
+  font-size: $text-sm;
   color: var(--text-secondary);
   margin: 0 0 $spacing-md 0;
 }
@@ -199,18 +171,18 @@
   display: inline-flex;
   align-items: center;
   gap: $spacing-xs;
-  padding: 4px 10px;
-  border-radius: $radius-full;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
   border: 1px solid var(--border-color);
-  background-color: var(--bg-secondary);
-  font-family:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
-    monospace;
+  background-color: var(--bg-tertiary);
+  font-family: $font-mono;
+  font-size: $text-xs;
 }
 
 .modelName {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .modelAlias {
@@ -220,31 +192,31 @@
 
 .quickLinks {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: $spacing-md;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
 }
 
 .linkCard {
   display: flex;
   align-items: center;
-  gap: $spacing-md;
-  padding: $spacing-md $spacing-lg;
-  background-color: var(--bg-secondary);
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: $radius-lg;
+  border-radius: var(--radius-md);
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease;
+  transition:
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
 
   &:hover {
-    background-color: var(--bg-hover);
-    border-color: var(--primary-color);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-hover);
   }
 
-  &:active {
-    transform: translateY(0);
+  &:focus-visible {
+    @include focus-ring;
   }
 }
 
@@ -253,17 +225,13 @@
   align-items: center;
   justify-content: center;
   /* 卡片只剩一行标题，图标随之收小，避免比文字高出一截 */
-  width: 36px;
-  height: 36px;
-  border-radius: $radius-md;
-  background-color: #24292f;
-  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
   flex-shrink: 0;
-
-  &.github,
-  &.docs {
-    background-color: #24292f;
-  }
 }
 
 .linkContent {
@@ -275,38 +243,12 @@
   display: flex;
   align-items: center;
   gap: $spacing-xs;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: $text-sm;
+  font-weight: 500;
   color: var(--text-primary);
 
   svg {
     opacity: 0.5;
     flex-shrink: 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .aboutLogo {
-    width: 92px;
-    height: 92px;
-    border-radius: 22px;
-  }
-
-  .aboutTitle {
-    width: min(100%, 24ch);
-    font-size: clamp(22px, 6.6vw, 34px);
-    font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.012em;
-  }
-}
-
-@media (max-width: 520px) {
-  .aboutTitle {
-    width: min(100%, 19ch);
-    font-size: clamp(20px, 7.2vw, 28px);
-    font-weight: 600;
-    line-height: 1.22;
-    letter-spacing: -0.006em;
   }
 }

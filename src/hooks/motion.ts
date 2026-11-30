@@ -2,15 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate } from 'motion/mini';
 
 /**
- * Premium 动效档位：入场 0.45s、减速曲线、无回弹。
- * 与 PageTransition 保持同一套自定义 easing 写法。
+ * Motion budget for content: a short fade with no travel and almost no stagger.
+ * Content should feel present, not performed.
  */
-const REVEAL_DISTANCE = 24;
-const REVEAL_DURATION = 0.45;
-const COUNT_UP_DURATION = 900;
-/** 分组入场的级差与总预算：级差再大也不许整组拖过 360ms */
-const GROUP_STAGGER = 0.07;
-const GROUP_MAX_TOTAL = 0.36;
+const REVEAL_DISTANCE = 0;
+const REVEAL_DURATION = 0.16;
+const COUNT_UP_DURATION = 400;
+/** Group stagger and total budget: the whole group settles within 80ms. */
+const GROUP_STAGGER = 0.02;
+const GROUP_MAX_TOTAL = 0.08;
 
 const easeOutQuart = (progress: number) => 1 - (1 - progress) ** 4;
 
@@ -98,7 +98,7 @@ export function useRevealGroup<T extends HTMLElement>(baseDelaySeconds = 0) {
 
     const hiddenTransform = (element: HTMLElement) =>
       element.dataset.reveal === 'scale'
-        ? `translate3d(0, ${REVEAL_DISTANCE}px, 0) scale(0.97)`
+        ? `translate3d(0, ${REVEAL_DISTANCE}px, 0) scale(0.995)`
         : `translate3d(0, ${REVEAL_DISTANCE}px, 0)`;
     const settledTransform = (element: HTMLElement) =>
       element.dataset.reveal === 'scale' ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 0, 0)';

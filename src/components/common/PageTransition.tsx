@@ -16,21 +16,23 @@ interface PageTransitionProps {
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
 }
 
-// Premium personality: enter > exit, decelerate-in / accelerate-out.
-const VERTICAL_ENTER_DURATION = 0.36;
-const VERTICAL_EXIT_DURATION = 0.22;
-const VERTICAL_ENTER_DISTANCE = 28;
-const VERTICAL_EXIT_DISTANCE = 12;
-const REDUCED_MOTION_DURATION = 0.15;
+// Quiet, fast route changes: a short fade with a few pixels of travel. Nothing springy.
+const VERTICAL_ENTER_DURATION = 0.16;
+const VERTICAL_EXIT_DURATION = 0.1;
+const VERTICAL_ENTER_DISTANCE = 4;
+const VERTICAL_EXIT_DISTANCE = 0;
+const REDUCED_MOTION_DURATION = 0.12;
 
-const IOS_TRANSITION_DURATION = 0.44;
-const IOS_ENTER_FROM_X_PERCENT = 100;
-const IOS_EXIT_TO_X_PERCENT_FORWARD = -22;
-const IOS_EXIT_TO_X_PERCENT_BACKWARD = 100;
-const IOS_ENTER_FROM_X_PERCENT_BACKWARD = -22;
-const IOS_BACKGROUND_SCALE = 0.96;
-const IOS_BACKGROUND_OPACITY = 0.5;
-const IOS_SHADOW_VALUE = '-20px 0 36px rgba(0, 0, 0, 0.20)';
+// Drill-down (auth files and their editors) keeps the stacked-layer behavior but with a short
+// lateral nudge instead of a full-width iOS push.
+const IOS_TRANSITION_DURATION = 0.2;
+const IOS_ENTER_FROM_X_PERCENT = 3;
+const IOS_EXIT_TO_X_PERCENT_FORWARD = -1;
+const IOS_EXIT_TO_X_PERCENT_BACKWARD = 3;
+const IOS_ENTER_FROM_X_PERCENT_BACKWARD = -1;
+const IOS_BACKGROUND_SCALE = 1;
+const IOS_BACKGROUND_OPACITY = 0;
+const IOS_SHADOW_VALUE = 'none';
 
 // easeOutQuart: powerful but elegant deceleration for hero entrances.
 const easeOutQuart = (progress: number) => 1 - (1 - progress) ** 4;

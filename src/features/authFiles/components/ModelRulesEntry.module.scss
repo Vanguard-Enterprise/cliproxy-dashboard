@@ -14,11 +14,8 @@
 
 .label {
   margin: 0;
-  font-family: $font-mono;
   font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--text-tertiary);
 }
 
@@ -34,7 +31,7 @@
   gap: 14px;
   min-width: 0;
   padding: 14px 14px 14px 16px;
-  border-radius: 16px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
   cursor: pointer;
@@ -67,9 +64,10 @@
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  border-radius: 11px;
-  background: var(--text-primary);
-  color: var(--bg-secondary);
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
 }
 
 .copy {
@@ -82,7 +80,7 @@
 
 .title {
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
@@ -92,7 +90,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 2px 7px;
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -145,9 +143,9 @@
   border-radius: 50%;
   border: 1px solid var(--border-color);
   background: var(--floating-surface, var(--bg-secondary));
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--text-secondary);
 
   img {
@@ -188,7 +186,7 @@
   .door:hover:not(:disabled) {
     border-color: var(--border-hover);
     background: var(--floating-surface, var(--bg-primary));
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--text-primary) 7%, transparent);
+    box-shadow: none;
 
     .chevron {
       color: var(--text-primary);

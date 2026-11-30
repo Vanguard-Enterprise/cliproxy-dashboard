@@ -1,20 +1,11 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  IconBot,
-  IconFileText,
-  IconSidebarConfig,
-  IconSidebarLogs,
-  IconSidebarQuota,
-  IconSidebarSystem,
-} from '@/components/ui/icons';
 import { InfoTip } from '@/components/ui/Tooltip';
 import { useAuthStore } from '@/stores';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { formatCompactNumber, formatDateValue, formatPercent } from '@/utils/format';
 import { useDashboardOverview } from './hooks/useDashboardOverview';
-import { LiveWire } from './components/LiveWire';
 import { Meter } from './components/Meter';
 import { Sparkline } from './components/Sparkline';
 import { ThroughputChart } from './components/ThroughputChart';
@@ -22,9 +13,10 @@ import { useCountUp, useRevealGroup, useRevealOnScroll } from '@/hooks/motion';
 import { providerLabel, splitWindowMinutes, toneForSuccessRate, type MeterTone } from './utils';
 import styles from './dashboard.module.scss';
 
-const DASH = '—';
+// Placeholder for a value that is not available yet.
+const DASH = '–';
 
-/** KPI 卡左上角色签：有语义色调的卡用状态色，其余保持中性 */
+/** Status color for the verdict dot; neutral when idle. */
 const TILE_ACCENTS: Record<MeterTone, string> = {
   good: 'var(--viz-success)',
   warning: 'var(--amber-color)',
@@ -52,7 +44,6 @@ export function DashboardPage() {
   const trafficRef = useRevealOnScroll<HTMLElement>();
   const fleetRef = useRevealOnScroll<HTMLElement>();
   const detailRef = useRevealGroup<HTMLElement>();
-  const ctaRef = useRevealGroup<HTMLElement>();
 
   const animatedTotal = useCountUp(traffic.total, connected);
 
@@ -83,7 +74,7 @@ export function DashboardPage() {
   const unknownProviderLabel = t('dashboard.provider_unknown');
   const successRateTone = toneForSuccessRate(traffic.successRate);
 
-  /** 标题是算出来的判词，不是写死的口号；句尾句号充当状态灯 */
+  /** One-line health verdict derived from live traffic, shown beside a status dot. */
   const verdict = useMemo(() => {
     if (!connected) {
       return connectionStatus === 'connecting'
@@ -102,18 +93,8 @@ export function DashboardPage() {
     return { key: keyByTone[successRateTone], accent: TILE_ACCENTS[successRateTone] };
   }, [connected, connectionStatus, traffic.total, traffic.successRate, successRateTone]);
 
-  /* 句号状态灯只在「有活着的流量」时呼吸；离线/静默时保持安静 */
+  /* The dot only pulses while traffic is flowing. */
   const heroAlive = connected && traffic.total > 0;
-
-  const connectionLabel = t(
-    connectionStatus === 'connected'
-      ? 'common.connected'
-      : connectionStatus === 'connecting'
-        ? 'common.connecting'
-        : 'common.disconnected'
-  );
-  const versionLabel = serverVersion ? `v${serverVersion.trim().replace(/^[vV]+/, '')}` : null;
-  const heroMetaLine = [versionLabel, connectionLabel].filter(Boolean).join(' · ');
 
   const statTiles = [
     {
@@ -178,141 +159,67 @@ export function DashboardPage() {
       ]
     : [];
 
-  const ctaCards = [
-    {
-      to: '/ai-providers',
-      icon: <IconBot size={20} />,
-      title: t('nav.ai_providers'),
-    },
-    {
-      to: '/auth-files',
-      icon: <IconFileText size={20} />,
-      title: t('nav.auth_files'),
-    },
-    {
-      to: '/config',
-      icon: <IconSidebarConfig size={20} />,
-      title: t('nav.config_management'),
-    },
-    {
-      to: '/quota',
-      icon: <IconSidebarQuota size={20} />,
-      title: t('nav.quota_management'),
-    },
-    {
-      to: '/logs',
-      icon: <IconSidebarLogs size={20} />,
-      title: t('nav.logs'),
-    },
-    {
-      to: '/system',
-      icon: <IconSidebarSystem size={20} />,
-      title: t('nav.system_info'),
-    },
-  ];
-
   return (
     <div className={styles.page}>
-      <div className={styles.ambient} aria-hidden="true">
-        <span className={styles.washTop} />
-        <span className={styles.gridWash} />
-      </div>
-
-      {/* ---------- Hero ---------- */}
-      <section className={styles.hero} ref={heroRef}>
-        <div className={styles.heroCopy}>
-          <h1 className={styles.heroTitle} data-reveal>
-            {t(`dashboard.${verdict.key}`)}
-            <span
-              className={`${styles.heroPeriod} ${heroAlive ? styles.heroPeriodLive : ''}`}
-              style={{ color: verdict.accent }}
-            >
-              {t('dashboard.hero_period')}
-            </span>
+      <header className={styles.header} ref={heroRef}>
+        <div className={styles.headerCopy}>
+          <h1 className={styles.title} data-reveal>
+            {t('dashboard.page_title')}
           </h1>
-          <p className={styles.heroMeta} data-reveal>
-            {heroMetaLine}
+          <p className={styles.meta} data-reveal>
+            <span className={styles.verdict}>
+              <i
+                className={`${styles.verdictDot} ${heroAlive ? styles.verdictDotLive : ''}`}
+                style={{ background: verdict.accent }}
+                aria-hidden="true"
+              />
+              {t(`dashboard.${verdict.key}`)}
+            </span>
+            <span className={styles.metaSeparator} aria-hidden="true" />
+            <span>{t('dashboard.hero_window_meta', { window: windowLabel })}</span>
           </p>
-          <div className={styles.heroActions} data-reveal>
-            <Link to="/ai-providers" className={styles.primaryAction}>
-              {t('dashboard.cta_manage_providers')}
-            </Link>
-            <Link to="/logs" className={styles.ghostAction}>
-              {t('dashboard.cta_inspect_logs')}{' '}
-              <span className={styles.linkArrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
         </div>
+        <div className={styles.headerActions} data-reveal>
+          <Link to="/logs" className={styles.secondaryAction}>
+            {t('dashboard.cta_inspect_logs')}
+          </Link>
+          <Link to="/ai-providers" className={styles.primaryAction}>
+            {t('dashboard.cta_manage_providers')}
+          </Link>
+        </div>
+      </header>
 
-        <div className={styles.heroPanel} data-reveal="scale">
-          <div className={styles.heroPanelTop}>
-            <span className={styles.heroPanelLabel}>{t('dashboard.hero_requests_label')}</span>
-            {connected && (
-              <span className={styles.liveBadge}>
-                <i className={styles.liveDot} aria-hidden="true" />
-                {t('dashboard.hero_live')}
-              </span>
-            )}
+      {/* ---------- KPI strip ---------- */}
+      <section className={styles.statsRow} ref={statsRef} aria-label={t('dashboard.stats_aria')}>
+        <article className={styles.statTile} data-reveal>
+          <div className={styles.statLabelRow}>
+            <span className={styles.statLabel}>{t('dashboard.hero_requests_label')}</span>
           </div>
-          <strong className={styles.heroFigure}>
+          <strong className={styles.statValue}>
             {connected ? formatHeadline(animatedTotal) : DASH}
           </strong>
-          <span className={styles.heroPanelMeta}>
-            {t('dashboard.hero_window_meta', { window: windowLabel })}
-          </span>
           {traffic.total > 0 && (
-            <div className={styles.ratioBar} aria-hidden="true">
-              {traffic.totalSuccess > 0 && (
-                <span
-                  className={`${styles.ratioSegment} ${styles.splitSuccess}`}
-                  style={{ flexGrow: traffic.totalSuccess }}
-                />
-              )}
-              {traffic.totalFailure > 0 && (
-                <span
-                  className={`${styles.ratioSegment} ${styles.splitFailure}`}
-                  style={{ flexGrow: traffic.totalFailure }}
-                />
-              )}
-            </div>
+            <p className={styles.statCaption}>
+              <span className={styles.statCaptionItem}>
+                <i className={`${styles.splitSwatch} ${styles.splitSuccess}`} aria-hidden="true" />
+                {t('stats.success')} <b>{traffic.totalSuccess.toLocaleString()}</b>
+              </span>
+              <span className={styles.statCaptionItem}>
+                <i className={`${styles.splitSwatch} ${styles.splitFailure}`} aria-hidden="true" />
+                {t('stats.failure')} <b>{traffic.totalFailure.toLocaleString()}</b>
+              </span>
+            </p>
           )}
-          <div className={styles.heroSplit}>
-            <span className={styles.heroSplitItem}>
-              <i className={`${styles.splitSwatch} ${styles.splitSuccess}`} aria-hidden="true" />
-              {t('stats.success')}
-              <b>{traffic.totalSuccess.toLocaleString()}</b>
-            </span>
-            <span className={styles.heroSplitItem}>
-              <i className={`${styles.splitSwatch} ${styles.splitFailure}`} aria-hidden="true" />
-              {t('stats.failure')}
-              <b>{traffic.totalFailure.toLocaleString()}</b>
-            </span>
-          </div>
-        </div>
-
-        <div className={styles.heroWire}>
-          <LiveWire
-            points={heroSparkPoints}
-            ariaLabel={t('dashboard.hero_spark_label', { window: windowLabel })}
-          />
-        </div>
-      </section>
-
-      {/* ---------- KPI ---------- */}
-      <section className={styles.statsRow} ref={statsRef} aria-label={t('dashboard.stats_aria')}>
+          {heroSparkPoints.length > 1 && traffic.total > 0 && (
+            <Sparkline
+              points={heroSparkPoints}
+              ariaLabel={t('dashboard.hero_spark_label', { window: windowLabel })}
+              className={styles.statSpark}
+            />
+          )}
+        </article>
         {statTiles.map((tile) => (
-          <article
-            key={tile.key}
-            className={styles.statTile}
-            data-reveal
-            style={
-              {
-                '--tile-accent': tile.tone ? TILE_ACCENTS[tile.tone] : 'var(--border-hover)',
-              } as React.CSSProperties
-            }
-          >
+          <article key={tile.key} className={styles.statTile} data-reveal>
             <div className={styles.statLabelRow}>
               <span className={styles.statLabel}>{tile.label}</span>
               {tile.info && <InfoTip content={tile.info} label={tile.label} />}
@@ -333,30 +240,25 @@ export function DashboardPage() {
       {/* ---------- Traffic ---------- */}
       <section className={styles.section} ref={trafficRef}>
         <header className={styles.sectionHead}>
-          <span className={styles.eyebrow}>{t('dashboard.traffic_eyebrow')}</span>
-          <h2 className={styles.sectionTitle}>{t('dashboard.traffic_title')}</h2>
+          <h2 className={styles.sectionTitle}>{t('dashboard.traffic_heading')}</h2>
         </header>
         <div className={styles.panel}>
           <ThroughputChart traffic={traffic} />
         </div>
       </section>
 
-      {/* ---------- Provider fleet ---------- */}
+      {/* ---------- Providers ---------- */}
       <section className={styles.section} ref={fleetRef}>
         <header className={styles.sectionHead}>
-          <span className={styles.eyebrow}>{t('dashboard.fleet_eyebrow')}</span>
-          <h2 className={styles.sectionTitle}>{t('dashboard.fleet_title')}</h2>
+          <h2 className={styles.sectionTitle}>{t('dashboard.fleet_heading')}</h2>
         </header>
         <div className={styles.panel}>
           {providers.length === 0 ? (
             <p className={styles.emptyNote}>{t('dashboard.fleet_empty')}</p>
           ) : (
             <ul className={styles.fleetList}>
-              {providers.map((provider, index) => (
+              {providers.map((provider) => (
                 <li key={provider.id} className={styles.fleetRow}>
-                  <span className={styles.fleetRank} aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   <div className={styles.fleetIdentity}>
                     <span className={styles.fleetName}>
                       {providerLabel(provider.id, unknownProviderLabel)}
@@ -397,8 +299,10 @@ export function DashboardPage() {
       <section className={styles.detailGrid} ref={detailRef}>
         <div className={styles.panel} data-reveal>
           <header className={styles.panelHead}>
-            <span className={styles.eyebrow}>{t('dashboard.health_eyebrow')}</span>
             <h2 className={styles.panelTitle}>{t('dashboard.health_title')}</h2>
+            <Link to="/auth-files" className={styles.panelLink}>
+              {t('dashboard.health_link')}
+            </Link>
           </header>
           {!credentials || credentials.total === 0 ? (
             <p className={styles.emptyNote}>{t('dashboard.health_empty')}</p>
@@ -447,31 +351,26 @@ export function DashboardPage() {
                   <b>{credentials.disabled.toLocaleString()}</b>
                 </li>
               </ul>
-              <div className={styles.typeBreakdown}>
-                <span className={styles.typeBreakdownLabel}>{t('dashboard.health_by_type')}</span>
-                <ul className={styles.typeList}>
-                  {credentials.byType.map((entry) => (
-                    <li key={entry.type} className={styles.typeChip}>
+              <dl className={styles.specList}>
+                {credentials.byType.map((entry) => (
+                  <div key={entry.type} className={styles.specRow}>
+                    <dt className={styles.specLabel}>
                       {providerLabel(entry.type, unknownProviderLabel)}
-                      <b>{entry.count.toLocaleString()}</b>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <Link to="/auth-files" className={styles.panelLink}>
-                {t('dashboard.health_link')}{' '}
-                <span className={styles.linkArrow} aria-hidden="true">
-                  →
-                </span>
-              </Link>
+                    </dt>
+                    <dd className={styles.specValue}>{entry.count.toLocaleString()}</dd>
+                  </div>
+                ))}
+              </dl>
             </>
           )}
         </div>
 
         <div className={styles.panel} data-reveal>
           <header className={styles.panelHead}>
-            <span className={styles.eyebrow}>{t('dashboard.runtime_eyebrow')}</span>
-            <h2 className={styles.panelTitle}>{t('dashboard.runtime_title')}</h2>
+            <h2 className={styles.panelTitle}>{t('dashboard.runtime_heading')}</h2>
+            <Link to="/config" className={styles.panelLink}>
+              {t('dashboard.runtime_link')}
+            </Link>
           </header>
           <dl className={styles.specList}>
             {runtimeRows.map((row) => (
@@ -482,45 +381,15 @@ export function DashboardPage() {
                 </dd>
               </div>
             ))}
+            {runtimeToggles.map((toggle) => (
+              <div key={toggle.label} className={styles.specRow}>
+                <dt className={styles.specLabel}>{toggle.label}</dt>
+                <dd className={`${styles.specValue} ${toggle.on ? styles.toggleOn : ''}`}>
+                  {toggle.on ? t('common.yes') : t('common.no')}
+                </dd>
+              </div>
+            ))}
           </dl>
-          {runtimeToggles.length > 0 && (
-            <ul className={styles.toggleList}>
-              {runtimeToggles.map((toggle) => (
-                <li
-                  key={toggle.label}
-                  className={`${styles.togglePill} ${toggle.on ? styles.toggleOn : styles.toggleOff}`}
-                >
-                  {toggle.label}
-                  <b>{toggle.on ? t('common.yes') : t('common.no')}</b>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Link to="/config" className={styles.panelLink}>
-            {t('dashboard.runtime_link')}{' '}
-            <span className={styles.linkArrow} aria-hidden="true">
-              →
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* ---------- CTA ---------- */}
-      <section className={styles.section} ref={ctaRef}>
-        <header className={styles.sectionHead} data-reveal>
-          <span className={styles.eyebrow}>{t('dashboard.cta_eyebrow')}</span>
-          <h2 className={styles.sectionTitle}>{t('dashboard.cta_title')}</h2>
-        </header>
-        <div className={styles.ctaGrid}>
-          {ctaCards.map((card) => (
-            <Link key={card.to} to={card.to} className={styles.ctaCard} data-reveal>
-              <span className={styles.ctaIcon}>{card.icon}</span>
-              <span className={styles.ctaTitle}>{card.title}</span>
-              <span className={styles.ctaArrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-          ))}
         </div>
       </section>
     </div>

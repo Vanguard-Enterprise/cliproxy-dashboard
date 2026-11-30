@@ -25,7 +25,6 @@ import { useApiKeysForModels } from '@/hooks/useApiKeysForModels';
 import { formatDateTimeValue } from '@/utils/format';
 import { classifyModels } from '@/utils/models';
 import { STORAGE_KEY_AUTH } from '@/utils/constants';
-import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
 import iconGemini from '@/assets/icons/gemini.svg';
 import iconClaude from '@/assets/icons/claude.svg';
 import iconMeta from '@/assets/icons/meta.svg';
@@ -358,14 +357,12 @@ export function SystemPage() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.pageTitle}>{t('system_info.title')}</h1>
+      <header className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>{t('system_info.title')}</h1>
+        <p className={styles.pageMeta}>{t('system_info.about_title')}</p>
+      </header>
       <div className={styles.content}>
         <Card className={styles.aboutCard}>
-          <div className={styles.aboutHeader}>
-            <img src={INLINE_LOGO_JPEG} alt="CPAMC" className={styles.aboutLogo} />
-            <div className={styles.aboutTitle}>{t('system_info.about_title')}</div>
-          </div>
-
           <div className={styles.aboutInfoGrid}>
             <button
               type="button"
@@ -424,7 +421,7 @@ export function SystemPage() {
               rel="noopener noreferrer"
               className={styles.linkCard}
             >
-              <div className={`${styles.linkIcon} ${styles.github}`}>
+              <div className={styles.linkIcon}>
                 <IconGithub size={18} />
               </div>
               <div className={styles.linkContent}>
@@ -441,7 +438,7 @@ export function SystemPage() {
               rel="noopener noreferrer"
               className={styles.linkCard}
             >
-              <div className={`${styles.linkIcon} ${styles.github}`}>
+              <div className={styles.linkIcon}>
                 <IconCode size={18} />
               </div>
               <div className={styles.linkContent}>
@@ -458,7 +455,7 @@ export function SystemPage() {
               rel="noopener noreferrer"
               className={styles.linkCard}
             >
-              <div className={`${styles.linkIcon} ${styles.docs}`}>
+              <div className={styles.linkIcon}>
                 <IconBookOpen size={18} />
               </div>
               <div className={styles.linkContent}>

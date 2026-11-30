@@ -1,33 +1,30 @@
 @use '../../../styles/mixins' as *;
-@use '../sponsor' as *;
 
-/* ============================================================
- * 授权对话框：品牌头 → 步骤（打开授权页 / 设备码 / 回调）→ 底部实时状态条。
- * 主操作是墨色药丸；次操作描边药丸；遥测（链接、设备码、状态）一律 mono。
- * ============================================================ */
+/* Sign-in dialog: provider heading, numbered steps (open the sign-in page, device code,
+ * paste callback URL), then a live status bar. Monospace is reserved for URLs and codes. */
 
 /* ---------- 壳层：局部改写全局 modal 的头/体/脚与动效 ---------- */
 
 :global(.modal).dialog {
-  border-radius: 18px;
+  border-radius: 8px;
   transform-origin: 50% 45%;
 
   /* 全局 modal 是回弹放大 + 收缩到 0；这里换成 Premium 档：无回弹、退出更快 */
   &:global(.modal-entering) {
-    animation: oauth-dialog-in 280ms var(--ease-out-strong, ease-out) both;
+    animation: oauth-dialog-in 160ms var(--ease-out-strong, ease-out) both;
   }
 
   &:global(.modal-closing) {
-    animation: oauth-dialog-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation: oauth-dialog-out 120ms cubic-bezier(0.4, 0, 1, 1) both;
   }
 
   :global(.modal-header) {
-    padding: 22px 64px 6px 24px;
-    border-bottom: 0;
+    padding: 16px 56px 14px 20px;
+    border-bottom: 1px solid var(--border-color);
   }
 
   :global(.modal-body) {
-    padding: 14px 24px 24px;
+    padding: 20px;
     max-height: 70vh;
   }
 
@@ -35,14 +32,14 @@
     display: block;
     padding: 0;
     border-top: 1px solid var(--border-color);
-    background: color-mix(in srgb, var(--bg-secondary) 60%, var(--bg-primary));
+    background: var(--bg-quinary);
   }
 }
 
 @keyframes oauth-dialog-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.97);
+    transform: scale(0.98);
   }
   to {
     opacity: 1;
@@ -66,7 +63,7 @@
 .heading {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -75,55 +72,51 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
   border: 1px solid var(--border-color);
-  background: var(--bg-secondary);
+  background: var(--bg-tertiary);
   color: var(--text-secondary);
 }
 
 .headingImage {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
 }
 
 .headingText {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 1px;
   min-width: 0;
 }
 
 .headingTitle {
-  font-size: 17px;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-size: $text-md;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text-primary);
   @include text-ellipsis;
 }
 
 .headingCaption {
-  font-family: $font-mono;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--text-tertiary);
+  font-size: $text-xs;
+  font-weight: 400;
+  color: var(--text-secondary);
 }
 
 /* ---------- 视图切换：容器先落定，内容随后 60ms 淡入（次级运动） ---------- */
 
 .view {
-  animation: oauth-view-in 220ms var(--ease-out-strong, ease-out) 60ms backwards;
+  animation: oauth-view-in 160ms var(--ease-out-strong, ease-out) backwards;
 }
 
 @keyframes oauth-view-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 4px, 0);
   }
 }
 
@@ -132,11 +125,10 @@
   flex-direction: column;
   gap: 18px;
 }
-
 .hint {
   margin: 0;
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
@@ -161,41 +153,18 @@
   overflow-wrap: anywhere;
 }
 
-.signUpPrompt {
-  color: var(--text-tertiary);
-}
-
-.inlineLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-left: 2px;
-  font-weight: 600;
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--text-primary) 30%, transparent);
-  text-underline-offset: 3px;
-  border-radius: 4px;
-  transition: text-decoration-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out);
-
-  &:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-  }
-}
-
 .alert {
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--viz-failure) 28%, transparent);
-  background: color-mix(in srgb, var(--viz-failure) 8%, transparent);
-  color: color-mix(in srgb, var(--viz-failure) 82%, var(--text-primary));
+  border-radius: 6px;
+  border: 1px solid var(--failure-badge-border);
+  background: var(--failure-badge-bg);
+  color: var(--error-color);
   font-size: 13px;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
 
-/* ---------- 步骤：mono 序号 + 细竖轨 ---------- */
+/* ---------- Steps: numbered, joined by a thin rail ---------- */
 
 .steps {
   counter-reset: oauth-step;
@@ -239,7 +208,6 @@
   border-radius: 50%;
   border: 1px solid var(--border-primary);
   background: var(--bg-primary);
-  font-family: $font-mono;
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -266,29 +234,27 @@
 }
 
 .stepTitle {
-  font-size: 13.5px;
+  font-size: $text-sm;
   font-weight: 600;
   line-height: 1.45;
   color: var(--text-primary);
 }
 
 .optional {
-  padding: 1px 7px;
-  border-radius: 999px;
+  padding: 0 6px;
+  border-radius: 4px;
   border: 1px solid var(--border-color);
-  font-family: $font-mono;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.03em;
-  line-height: 1.5;
-  color: var(--text-tertiary);
+  line-height: 18px;
+  color: var(--text-secondary);
 }
 
 .stepHint {
   margin: -4px 0 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--text-tertiary);
+  font-size: $text-sm;
+  line-height: 1.55;
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 
@@ -298,11 +264,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 38px;
-  padding: 0 4px 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-secondary);
+  height: 36px;
+  padding: 0 4px 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-quinary);
   min-width: 0;
 }
 
@@ -358,12 +324,12 @@
 }
 
 .code {
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px dashed var(--border-primary);
-  background: var(--bg-secondary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-quinary);
   font-family: $font-mono;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.14em;
@@ -382,9 +348,9 @@
 .callbackInput {
   flex: 1;
   min-width: 0;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
   font-family: $font-mono;
   font-size: 12px;
 
@@ -403,96 +369,27 @@
 }
 
 .feedbackError {
-  color: var(--viz-failure);
+  color: var(--error-color);
 }
 
 .feedbackSuccess {
-  color: var(--viz-success);
+  color: var(--success-color);
 }
 
-/* ---------- 按钮 ---------- */
+/* ---------- Buttons ---------- */
 
-%pill {
-  @include button-reset;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  flex-shrink: 0;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  transition:
-    transform var(--dur-press, 160ms) var(--ease-out-strong, ease-out),
-    background-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),
-    border-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),
-    box-shadow var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),
-    color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out);
-
-  &:focus {
-    outline: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-}
-
-/* 墨色药丸（深色主题自动反相） */
 .primary {
-  @extend %pill;
-  background: var(--text-primary);
-  color: var(--bg-secondary);
+  @include action-primary;
 }
 
 .secondary {
-  @extend %pill;
-  border: 1px solid var(--border-primary);
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  @include action-secondary;
 }
 
 .ghost {
-  @extend %pill;
-  height: 30px;
-  padding: 0 12px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .primary:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--text-primary) 86%, var(--bg-secondary));
-    box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--text-primary) 45%, transparent);
-  }
-
-  .secondary:hover:not(:disabled) {
-    border-color: var(--border-hover);
-    background: var(--bg-tertiary);
-  }
-
-  .ghost:hover:not(:disabled) {
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-  }
-
-  .inlineLink:hover {
-    text-decoration-color: currentColor;
-  }
+  @include action-ghost;
+  height: 28px;
+  padding: 0 10px;
 }
 
 .spinning {
@@ -512,8 +409,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 52px;
-  padding: 8px 14px 8px 24px;
+  min-height: 44px;
+  padding: 6px 12px 6px 20px;
 }
 
 .statusText {
@@ -522,10 +419,8 @@
   gap: 9px;
   min-width: 0;
   margin: 0;
-  font-family: $font-mono;
-  font-size: 12px;
+  font-size: $text-sm;
   font-weight: 500;
-  letter-spacing: 0.01em;
   color: var(--text-primary);
 }
 
@@ -566,7 +461,7 @@
 }
 
 .statusBar[data-tone='error'] .statusText {
-  color: var(--viz-failure);
+  color: var(--error-color);
 }
 
 .statusBar[data-tone='error'] .statusDot::after {
@@ -576,8 +471,8 @@
 .statusAside {
   flex-shrink: 0;
   padding-right: 10px;
-  font-size: 12px;
-  color: var(--text-tertiary);
+  font-size: $text-xs;
+  color: var(--text-secondary);
   text-align: right;
 }
 
@@ -634,11 +529,10 @@
 
 .resultTitle {
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
 }
-
 .resultHint {
   margin: 0;
   font-size: 13px;
@@ -654,48 +548,7 @@
   margin-top: 14px;
 }
 
-/* ---------- 赞助商对话框（Kimi）：延续卡片的品牌蓝 ---------- */
-
-:global(.modal).sponsorDialog {
-  background:
-    radial-gradient(90% 60% at 100% 0%, sponsor-tint(12%), transparent 60%), var(--bg-primary);
-
-  /* 与赞助卡一致：图标自带圆角方块，直接铺满，不再套一层描边容器 */
-  .headingGlyph {
-    border: 0;
-    background: none;
-    overflow: hidden;
-  }
-
-  .headingImage {
-    width: 44px;
-    height: 44px;
-  }
-
-  .primary {
-    background: #{$sponsor-blue-strong};
-    color: #fff;
-  }
-
-  .primary:focus-visible,
-  .inlineLink:focus-visible {
-    outline-color: #{$sponsor-blue};
-  }
-
-  .inlineLink {
-    color: sponsor-ink();
-    text-decoration-color: sponsor-tint(40%);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :global(.modal).sponsorDialog .primary:hover:not(:disabled) {
-    background: #{$sponsor-blue-strong-hover};
-    box-shadow: 0 10px 22px -10px sponsor-tint(70%);
-  }
-}
-
-/* ---------- 窄屏 ---------- */
+/* ---------- Narrow screens ---------- */
 
 @include mobile {
   :global(.modal).dialog {
@@ -747,18 +600,6 @@
 
   .spinning {
     animation-duration: 1.6s;
-  }
-
-  .primary,
-  .secondary,
-  .ghost {
-    transition: none;
-  }
-
-  .primary:active:not(:disabled),
-  .secondary:active:not(:disabled),
-  .ghost:active:not(:disabled) {
-    transform: none;
   }
 }
 

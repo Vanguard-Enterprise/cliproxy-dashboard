@@ -39,7 +39,6 @@ import {
 import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
 import {
   useAuthStore,
-  useLoginTransitionStore,
   useConfigStore,
   useLanguageStore,
   useNotificationStore,
@@ -262,6 +261,9 @@ const headerIcons = {
   ),
 };
 
+// Strip the scheme so the header shows the host the operator is connected to.
+const formatHost = (base: string) => base.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+
 const THEME_CARDS: Array<{
   key: Theme;
   labelKey: string;
@@ -271,11 +273,11 @@ const THEME_CARDS: Array<{
     key: 'auto',
     labelKey: 'theme.auto',
     colors: {
-      bg: 'linear-gradient(135deg, #ffffff 0 50%, #111111 50% 100%)',
-      card: 'linear-gradient(135deg, #ffffff 0 50%, #1a1a1a 50% 100%)',
-      border: '#bdbdbd',
-      text: '#2d2a26',
-      textMuted: 'linear-gradient(135deg, #c9c9c9 0 50%, #5a5a5a 50% 100%)',
+      bg: 'linear-gradient(135deg, #ffffff 0 50%, #111113 50% 100%)',
+      card: 'linear-gradient(135deg, #f4f4f5 0 50%, #18181b 50% 100%)',
+      border: '#a1a1aa',
+      text: '#18181b',
+      textMuted: 'linear-gradient(135deg, #d4d4d8 0 50%, #52525b 50% 100%)',
     },
   },
   {
@@ -283,32 +285,32 @@ const THEME_CARDS: Array<{
     labelKey: 'theme.white',
     colors: {
       bg: '#ffffff',
-      card: '#ffffff',
-      border: '#e5e5e5',
-      text: '#2d2a26',
-      textMuted: '#a29c95',
+      card: '#fafafa',
+      border: '#e4e4e7',
+      text: '#18181b',
+      textMuted: '#a1a1aa',
     },
   },
   {
     key: 'light',
     labelKey: 'theme.light',
     colors: {
-      bg: '#faf9f5',
-      card: '#f0eee8',
-      border: '#e3e1db',
-      text: '#2d2a26',
-      textMuted: '#a29c95',
+      bg: '#f9f9fa',
+      card: '#f4f4f5',
+      border: '#e4e4e7',
+      text: '#18181b',
+      textMuted: '#a1a1aa',
     },
   },
   {
     key: 'dark',
     labelKey: 'theme.dark',
     colors: {
-      bg: '#151412',
-      card: '#1d1b18',
-      border: '#3a3530',
-      text: '#f6f4f1',
-      textMuted: '#9c958d',
+      bg: '#111113',
+      card: '#0c0c0e',
+      border: '#27272a',
+      text: '#ededef',
+      textMuted: '#71717a',
     },
   },
 ];
@@ -321,6 +323,7 @@ export function MainLayout() {
   const logout = useAuthStore((state) => state.logout);
   const connectionStatus = useAuthStore((state) => state.connectionStatus);
   const apiBase = useAuthStore((state) => state.apiBase);
+  const serverVersion = useAuthStore((state) => state.serverVersion);
   const supportsPlugin = useAuthStore((state) => state.supportsPlugin);
 
   const fetchConfig = useConfigStore((state) => state.fetchConfig);
@@ -368,7 +371,6 @@ export function MainLayout() {
 
   const fullBrandName = 'CLI Proxy API Management Center';
   const abbrBrandName = t('title.abbr');
-  const arrivingFromLogin = useLoginTransitionStore((state) => state.phase === 'revealing');
   const isLogsPage = location.pathname.startsWith('/logs');
   const isPluginResourcePage = location.pathname.startsWith('/plugin-pages');
   const showSidebarLabels = !sidebarCollapsed || sidebarOpen;
@@ -609,10 +611,10 @@ export function MainLayout() {
     : [];
 
   const isApiKeyFunConfigured = hasApiKeyFunConfig(config);
+  // Only shown once that provider is configured; the unconfigured entry was a sponsor promotion.
   const quickStartNavItem: SidebarNavLinkItem = {
     path: '/quick-start',
-    label: isApiKeyFunConfigured ? APIKEY_FUN_DISPLAY_NAME : undefined,
-    labelKey: isApiKeyFunConfigured ? undefined : 'nav.quick_start',
+    label: APIKEY_FUN_DISPLAY_NAME,
     metaKey: 'nav_meta.quick_start',
     icon: sidebarIcons.quickStart,
   };
@@ -628,7 +630,6 @@ export function MainLayout() {
           metaKey: 'nav_meta.dashboard',
           icon: sidebarIcons.dashboard,
         },
-        ...(!isApiKeyFunConfigured ? [quickStartNavItem] : []),
       ],
     },
     {
@@ -999,10 +1000,8 @@ export function MainLayout() {
     <div
       className={`app-shell ${sidebarCollapsed ? 'sidebar-is-collapsed' : ''} ${
         isPluginResourcePage ? 'plugin-resource-shell' : ''
-      } ${arrivingFromLogin ? 'app-shell--arriving' : ''}`}
+      }`}
     >
-      <div className="top-gradient-blur" aria-hidden="true" />
-
       <header className="main-header" ref={headerRef}>
         <button
           type="button"
@@ -1038,6 +1037,19 @@ export function MainLayout() {
           >
             {sidebarOpen ? headerIcons.close : headerIcons.menu}
           </Button>
+        </div>
+
+        <div className="header-context" title={apiBase}>
+          <span className={`header-status-dot is-${connectionStatus}`} aria-hidden="true" />
+          <span className="visually-hidden">
+            {connectionStatus === 'connected'
+              ? t('common.connected_status')
+              : connectionStatus === 'connecting'
+                ? t('common.connecting_status')
+                : t('common.disconnected_status')}
+          </span>
+          <span className="header-context-host">{formatHost(apiBase)}</span>
+          {serverVersion ? <span className="header-context-version">{serverVersion}</span> : null}
         </div>
 
         <div className="header-actions floating-actions">

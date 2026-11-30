@@ -42,7 +42,7 @@ $pair-columns: $index-width minmax(0, 1fr) $arrow-width minmax(0, 1fr) $tools-wi
 
 .rule {
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--bg-secondary) 64%, transparent);
   transition:
     border-color $hover $ease,
@@ -95,7 +95,7 @@ $pair-columns: $index-width minmax(0, 1fr) $arrow-width minmax(0, 1fr) $tools-wi
   gap: 8px;
   color: var(--text-secondary);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -422,7 +422,7 @@ $pair-columns: $index-width minmax(0, 1fr) $arrow-width minmax(0, 1fr) $tools-wi
   > div {
     min-width: 0;
   }
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   line-height: 36px;

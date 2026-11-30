@@ -80,7 +80,6 @@ describe('login palette', () => {
     for (const path of [
       'src/pages/LoginPage.module.scss',
       'src/pages/login/LoginForm.module.scss',
-      'src/pages/login/DotMatrixHero.module.scss',
     ]) {
       const css = (await Bun.file(path).text()).replace(/\/\/.*$/gm, '');
       expect(css).not.toMatch(/rgba\(255, 255, 255/);

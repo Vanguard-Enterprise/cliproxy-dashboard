@@ -188,7 +188,7 @@ describe('resource card', () => {
 });
 
 describe('brand tabs', () => {
-  test('list every brand and pin a quick-connect invitation for unconnected partners', () => {
+  test('list the given brands as tabs with no partner invitation', () => {
     const html = render(
       createElement(BrandTabs, {
         groups: [group('gemini', [alpha, beta]), group('codex', [disabled]), group('fennoAI')],
@@ -196,14 +196,12 @@ describe('brand tabs', () => {
         onSelect: () => {},
         tabId: (brand: string) => `tab-${brand}`,
         panelId: 'panel',
-        onAdd: () => {},
-        partnerBrands: ['fennoAI', 'qiniuCloud'],
       })
     );
     expect(html).toContain('role="tablist"');
     const tabs = [...html.matchAll(/<button[^>]*role="tab"[^>]*>/g)].map((m) => m[0]);
     expect(tabs).toHaveLength(3);
-    // Partners stay in the strip, after a labelled divider, without a zero badge.
+    // Relay services sit after a labelled divider, without a zero badge.
     expect(html.indexOf(en.providersPage.categories.quickFill)).toBeLessThan(
       html.indexOf('id="tab-fennoAI"')
     );
@@ -213,27 +211,8 @@ describe('brand tabs', () => {
     expect(active).toContain('tabindex="0"');
     expect(active).toContain('aria-controls="panel"');
     expect(tabs.find((tab) => tab.includes('id="tab-codex"'))).toContain('tabindex="-1"');
-    const invite = new RegExp(
-      `<button[^>]*aria-label="${en.providersPage.picker.moreQuickConnect}"[^>]*>`
-    ).exec(html);
-    expect(invite).not.toBeNull();
-    expect(invite![0]).toContain('FennoAI');
-    // The invitation sits outside the tablist so it is not announced as a tab.
-    expect(html.indexOf('</div>')).toBeLessThan(html.indexOf(invite![0]));
-  });
-
-  test('omit the invitation once every partner is connected', () => {
-    const html = render(
-      createElement(BrandTabs, {
-        groups: [group('gemini', [alpha])],
-        activeBrand: 'gemini',
-        onSelect: () => {},
-        tabId: (brand: string) => `tab-${brand}`,
-        panelId: 'panel',
-        onAdd: () => {},
-      })
-    );
-    expect(html).not.toContain(en.providersPage.picker.moreQuickConnect);
+    // Only tabs: no extra button promoting partners.
+    expect(html.match(/<button\b/g)).toHaveLength(3);
   });
 });
 
@@ -248,20 +227,18 @@ describe('provider picker', () => {
     group('aiCodeMirror'),
   ];
 
-  test('features quick-connect partners first with connect and register actions', () => {
+  test('lists every brand as a plain tile, with no featured block or external links', () => {
     const html = render(createElement(ProviderPicker, { groups: catalogue, onPick: () => {} }));
-    const featured = html.indexOf(en.providersPage.picker.featured);
     const official = html.indexOf(en.providersPage.picker.official);
-    expect(featured).toBeGreaterThanOrEqual(0);
-    expect(featured).toBeLessThan(official);
+    const relays = html.indexOf(en.providersPage.picker.relays);
+    expect(official).toBeGreaterThanOrEqual(0);
+    expect(relays).toBeGreaterThan(official);
+    expect(html.indexOf(en.providersPage.providerNames.kimi)).toBeLessThan(relays);
     for (const name of ['FennoAI', en.providersPage.providerNames.qiniuCloud]) {
       expect(html).toContain(`aria-label="${en.providersPage.picker.connect} ${name}"`);
-      expect(html.indexOf(name)).toBeLessThan(official);
+      expect(html.indexOf(name)).toBeGreaterThan(relays);
     }
-    const links = [...html.matchAll(/<a[^>]*target="_blank"[^>]*>/g)];
-    // Three partners plus the Kimi registration link.
-    expect(links).toHaveLength(4);
-    expect(html).toContain(en.providersPage.picker.oneKey.replace('{{count}}', '2'));
+    expect(html).not.toMatch(/<a\b/);
   });
 
   test('edits the full connected partner bundle but allows another ordinary connection', () => {

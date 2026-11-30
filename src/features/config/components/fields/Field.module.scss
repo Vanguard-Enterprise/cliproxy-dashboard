@@ -18,7 +18,7 @@
   :global(.form-group > .form-label-row > label) {
     color: var(--text-secondary);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.02em;
   }
 
@@ -99,7 +99,7 @@
   margin: 0;
   color: var(--text-primary);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -116,7 +116,7 @@
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--bg-secondary) 55%, transparent);
   /* 裁掉分隔线越界的部分 + 圆角；下拉菜单走 portal，不受影响。 */
   overflow: hidden;
@@ -312,40 +312,6 @@
   }
 }
 
-/* ---------- 代理 URL 的赞助跳转（渲染在行的 aside 槽，常驻可见） ---------- */
-
-/* 与正文融为一体的高亮链接：同字号，复用全站金色（amber）badge 配方，hover 底色加深。 */
-.fieldSponsorLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 5px;
-  border: 1px solid var(--amber-30);
-  border-radius: 5px;
-  background: var(--amber-10);
-  color: var(--amber-text);
-  font-weight: 600;
-  text-decoration: none;
-  vertical-align: baseline;
-  transition: background-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out);
-
-  &:hover {
-    text-decoration: none;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .fieldSponsorLink:hover {
-    background: var(--amber-30);
-  }
-}
-
-.fieldSponsorLogo {
-  display: block;
-  width: auto;
-  height: 13px;
-}
-
 /* ---------- 搜索锚点与脉冲高亮 ---------- */
 
 .fieldAnchor {
@@ -413,7 +379,7 @@
 .fieldLabel {
   color: var(--text-secondary);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -428,10 +394,6 @@
 @media (prefers-reduced-motion: reduce) {
   .fieldsRoot :global(.input),
   .selectControl > button[aria-haspopup='listbox'],
-  .fieldSponsorLink {
-    transition: none;
-  }
-
   .fieldHighlightActive {
     animation: none;
     outline: 2px solid color-mix(in srgb, var(--text-primary) 32%, transparent);

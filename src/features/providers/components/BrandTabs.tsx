@@ -14,27 +14,13 @@ interface BrandTabsProps {
   /** Builds the id shared by a tab and the panel it controls. */
   tabId: (brand: ProviderBrand) => string;
   panelId: string;
-  onAdd: () => void;
-  /** Opens the "add provider" catalogue from the quick-connect invitation. */
-  partnerBrands?: ProviderBrand[];
-  addDisabled?: boolean;
 }
 
 /**
  * Brand strip: quiet underline tabs, brand colour only in the mark. The strip scrolls when
- * it overflows, while the quick-connect invitation stays pinned on the right so partners
- * remain visible at any width.
+ * it overflows.
  */
-export function BrandTabs({
-  groups,
-  activeBrand,
-  onSelect,
-  tabId,
-  panelId,
-  onAdd,
-  partnerBrands = [],
-  addDisabled = false,
-}: BrandTabsProps) {
+export function BrandTabs({ groups, activeBrand, onSelect, tabId, panelId }: BrandTabsProps) {
   const { t } = useTranslation();
   const stripRef = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState({ start: false, end: false });
@@ -137,26 +123,6 @@ export function BrandTabs({
           ];
         })}
       </div>
-
-      {partnerBrands.length > 0 ? (
-        <button
-          type="button"
-          className={styles.partners}
-          onClick={onAdd}
-          disabled={addDisabled}
-          aria-label={t('providersPage.picker.moreQuickConnect')}
-          title={partnerBrands
-            .map((brand) => t(`providersPage.providerNames.${brand}`))
-            .join(' · ')}
-        >
-          <span className={styles.partnersLabel}>{t('providersPage.picker.featured')}</span>
-          <span className={styles.partnersStack} aria-hidden="true">
-            {partnerBrands.map((brand) => (
-              <BrandLogo key={brand} brand={brand} size={24} className={styles.partnerLogo} />
-            ))}
-          </span>
-        </button>
-      ) : null}
     </div>
   );
 }

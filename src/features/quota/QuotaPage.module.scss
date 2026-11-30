@@ -53,7 +53,7 @@
   min-width: 0;
   height: 36px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--bg-secondary);
   color: var(--text-secondary);
 
@@ -135,7 +135,7 @@
   button[aria-haspopup='listbox'] {
     height: 36px;
     border-color: transparent;
-    border-radius: 10px;
+    border-radius: 8px;
     background: transparent;
     box-shadow: none;
     color: var(--text-secondary);
@@ -186,7 +186,7 @@
   color: var(--danger-color);
   background: var(--bg-error-light);
   border: 1px solid var(--warning-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 9px 12px;
   overflow-wrap: anywhere;
 }
@@ -213,7 +213,7 @@
 }
 
 .pageInfo {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;

@@ -31,7 +31,7 @@
   color: var(--danger-color);
   background: var(--bg-error-light);
   border: 1px solid var(--warning-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 9px 12px;
   overflow-wrap: anywhere;
 }
@@ -75,7 +75,7 @@
 }
 
 .pageInfo {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
