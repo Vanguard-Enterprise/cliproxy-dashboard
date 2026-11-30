@@ -1,7 +1,7 @@
 @use '../../styles/mixins' as *;
 
 .container {
-  --log-control-height: 40px;
+  --log-control-height: 32px;
   display: flex;
   flex: 1;
   flex-direction: column;
