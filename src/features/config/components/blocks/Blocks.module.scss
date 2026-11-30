@@ -179,7 +179,7 @@
 .apiKeyIndex {
   min-width: 26px;
   color: var(--text-tertiary);
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }

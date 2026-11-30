@@ -11,34 +11,32 @@
 }
 
 .pageHeader {
-  display: flex;
+  @include page-header;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
+  justify-content: flex-start;
+  padding-bottom: 12px;
   flex: none;
 }
 
 .pageTitle {
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 28px;
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  @include page-title;
 }
 
+/* Segmented control for the two log sources. */
 .tabBar {
   display: inline-flex;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 8px;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   background: var(--bg-tertiary);
 }
 
 .tabItem {
   @include button-reset;
-  padding: 8px 14px;
-  border-radius: 7px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 4px;
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 500;
@@ -48,13 +46,13 @@
 .tabActive {
   background: var(--bg-primary);
   color: var(--text-primary);
-  box-shadow: 0 1px 3px var(--border-color);
+  box-shadow: 0 0 0 1px var(--border-primary);
 }
 
 .container button:focus-visible,
 .structuredFilters button:focus-visible,
 .logPanel:focus-visible {
-  outline: 2px solid var(--primary-color);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
 

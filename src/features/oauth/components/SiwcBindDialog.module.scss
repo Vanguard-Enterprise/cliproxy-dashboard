@@ -126,7 +126,7 @@
 }
 
 .optionMeta {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   line-height: 1.4;
   color: var(--text-tertiary);

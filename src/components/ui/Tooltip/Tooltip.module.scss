@@ -14,11 +14,11 @@
   box-sizing: border-box;
   width: max-content;
   max-width: min(280px, calc(100vw - 16px));
-  padding: 7px 10px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: var(--text-primary);
-  color: var(--bg-secondary);
+  padding: 6px 8px;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--floating-surface);
+  color: var(--text-primary);
   box-shadow: var(--floating-shadow);
   font-size: 12px;
   font-weight: 500;

@@ -951,7 +951,7 @@
     "xai_callback_state_missing": "Bu xAI Girişi için state Eksik. xAI Girişini Yeniden Başlat, Sonra Kodu Gönder.",
     "oauth_callback_label": "Geri Çağrı URL'si",
     "oauth_callback_placeholder": "http://localhost:1455/auth/callback?code=...&state=...",
-    "oauth_callback_hint": "Uzak Tarayıcı Modu: Sağlayıcı http://localhost:... Adresine Yönlendirdikten Sonra Tam URL Değerini Kopyala ve Buraya Gönder.",
+    "oauth_callback_hint": "Başka bir cihazdan mı giriş yapıyorsunuz? Yetkilendirmeden sonra tarayıcı açılmayan bir http://localhost sayfasına gider. Adres çubuğundaki tam URL'yi kopyalayıp buraya yapıştırın.",
     "oauth_callback_button": "Geri Çağrı URL'sini Gönder",
     "oauth_callback_required": "Lütfen Önce Tam Yönlendirme URL Değerini Yapıştır.",
     "oauth_callback_success": "Geri Çağrı URL'si Gönderildi. Kimlik Doğrulamayı Beklemeye Devam Et.",

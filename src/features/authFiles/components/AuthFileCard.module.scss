@@ -1,9 +1,6 @@
 @use '../../../styles/mixins' as *;
 
-/* ============================================================
- * 凭证卡片 — statTile 配方（14px 圆角 / 1px 边框 / 82% 透感纸面）
- * 身份优先；停用时弱化内容，操作区保持清晰以便重新启用。
- * ============================================================ */
+/* Credential card: identity first. Disabled cards fade their content but keep actions clear. */
 
 .card {
   position: relative;
@@ -13,7 +10,7 @@
   padding: 16px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  background: var(--bg-primary);
   transition: border-color 160ms var(--ease-out-strong, ease-out);
 }
 
@@ -74,20 +71,20 @@
   gap: 4px 8px;
   min-width: 0;
   margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: $text-base;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 /* 品牌药丸与账号按盒子中心对齐，避免不同字号的基线造成视觉偏移。 */
 .providerBadge {
   flex-shrink: 0;
   max-width: 100%;
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
   font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: 500;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
@@ -184,7 +181,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -243,7 +240,7 @@
 }
 
 .statusRate {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -280,7 +277,7 @@
   border: 1px solid var(--border-color);
   box-shadow: var(--floating-shadow);
   pointer-events: none;
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -327,7 +324,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 4px 7px;
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
@@ -381,7 +378,7 @@
 }
 
 .siwcExpires {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);

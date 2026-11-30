@@ -171,12 +171,12 @@
   }
 
   &:checked {
-    background: var(--text-primary);
+    background: var(--primary-color);
   }
 
   &:checked::before {
     transform: translateX(12px);
-    background: var(--bg-secondary);
+    background: #fff;
   }
 
   &:focus-visible {
@@ -345,7 +345,7 @@
 }
 
 .disclosureCount {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -445,7 +445,7 @@
 }
 
 .groupSwitchHint {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
@@ -642,7 +642,7 @@
   border: 0;
   background: none;
   padding: 4px 10px;
-  border-radius: $radius-full;
+  border-radius: var(--radius-md);
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
@@ -723,7 +723,7 @@
   flex-shrink: 0;
   height: 32px;
   padding: 0 12px;
-  border-radius: $radius-full;
+  border-radius: var(--radius-md);
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -1238,7 +1238,7 @@
 }
 
 .sponsorUsageMeta {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--text-secondary);
 }
@@ -1252,7 +1252,7 @@
   gap: 7px;
   height: 36px;
   padding: 0 18px;
-  border-radius: $radius-full;
+  border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -1291,8 +1291,8 @@
 
 .footerBtnPrimary {
   border: 0;
-  background: var(--text-primary);
-  color: var(--bg-secondary);
+  background: var(--primary-color);
+  color: var(--primary-contrast);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1302,7 +1302,7 @@
   }
 
   .footerBtnPrimary:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--text-primary) 86%, var(--bg-secondary));
+    background: var(--primary-hover);
   }
 }
 

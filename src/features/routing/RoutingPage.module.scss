@@ -29,20 +29,11 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 /* ---------- header ---------- */
 
 .header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 24px;
-  flex-wrap: wrap;
+  @include page-header;
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(26px, 3.2vw, 30px);
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  @include page-title;
 }
 
 /* ---------- layout ---------- */
@@ -173,7 +164,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 }
 
 .modelProgress {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
@@ -266,7 +257,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
   height: $index-size;
   border-radius: 50%;
   background: var(--bg-tertiary);
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -285,7 +276,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 
 .tierPriority,
 .tierPriorityChanged {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
@@ -616,7 +607,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 
 .weightLabel {
   @include text-ellipsis;
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   color: var(--text-secondary);
 }

@@ -951,7 +951,7 @@
     "xai_callback_state_missing": "Missing the state for this xAI login. Start xAI login again, then submit the code.",
     "oauth_callback_label": "Callback URL",
     "oauth_callback_placeholder": "http://localhost:1455/auth/callback?code=...&state=...",
-    "oauth_callback_hint": "Remote browser mode: after the provider redirects to http://localhost:..., copy the full URL and submit it here.",
+    "oauth_callback_hint": "Signing in from another device? After you authorize, the browser lands on a http://localhost page that fails to load. Copy that full URL from the address bar and paste it here.",
     "oauth_callback_button": "Submit Callback URL",
     "oauth_callback_required": "Please paste the full redirect URL first.",
     "oauth_callback_success": "Callback URL submitted. Continue waiting for authentication.",

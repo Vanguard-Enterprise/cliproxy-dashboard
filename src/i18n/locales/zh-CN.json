@@ -944,7 +944,7 @@
     "xai_callback_state_missing": "缺少本次 xAI 登录的 state，请重新开始 xAI 登录后再提交 code。",
     "oauth_callback_label": "回调 URL",
     "oauth_callback_placeholder": "http://localhost:1455/auth/callback?code=...&state=...",
-    "oauth_callback_hint": "远程浏览器模式：授权跳转到 http://localhost:... 后，复制地址栏中的完整 URL 并提交。",
+    "oauth_callback_hint": "在其他设备上登录？授权后浏览器会跳到一个无法打开的 http://localhost 页面。请从地址栏复制完整 URL 并粘贴到这里。",
     "oauth_callback_button": "提交回调 URL",
     "oauth_callback_required": "请先粘贴完整的回调 URL。",
     "oauth_callback_success": "回调 URL 已提交，请继续等待认证。",

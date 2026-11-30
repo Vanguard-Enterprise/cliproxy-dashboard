@@ -39,7 +39,7 @@
 
 .status {
   min-width: 0;
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -60,10 +60,10 @@
   align-items: center;
   gap: 7px;
   border: 0;
-  border-radius: $radius-full;
+  border-radius: var(--radius-md);
   padding: 9px 16px;
-  background: var(--text-primary);
-  color: var(--bg-secondary);
+  background: var(--primary-color);
+  color: var(--primary-contrast);
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -92,7 +92,7 @@
   display: inline-flex;
   align-items: center;
   border: 0;
-  border-radius: $radius-full;
+  border-radius: var(--radius-md);
   padding: 9px 12px;
   background: none;
   color: var(--text-secondary);
@@ -121,7 +121,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .savePill:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--text-primary) 86%, var(--bg-secondary));
+    background: var(--primary-hover);
     box-shadow: none;
   }
 

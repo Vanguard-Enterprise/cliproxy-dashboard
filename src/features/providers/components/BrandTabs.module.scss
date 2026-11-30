@@ -103,7 +103,7 @@
 }
 
 .count {
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -136,82 +136,6 @@
   color: var(--amber-text);
   white-space: nowrap;
 }
-
-/* ---------- 快速接入邀请：右端常驻，品牌头像叠放 ---------- */
-
-.partners {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  margin: 3px 0 6px auto;
-  padding: 0 5px 0 12px;
-  border: 1px solid color-mix(in srgb, var(--amber-color) 26%, var(--border-color));
-  border-radius: $radius-full;
-  background:
-    radial-gradient(
-      140% 160% at 0% 0%,
-      color-mix(in srgb, var(--amber-color) 10%, transparent),
-      transparent 70%
-    ),
-    var(--bg-primary);
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    border-color var(--dur-hover) var(--ease-out-strong),
-    box-shadow var(--dur-hover) var(--ease-out-strong),
-    transform var(--dur-press) var(--ease-out-strong);
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-  }
-}
-
-.partnersLabel {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--amber-text);
-}
-
-.partnersStack {
-  display: inline-flex;
-  align-items: center;
-}
-
-/* 头像叠放：每个标带一圈页面底色的描边，读作一组而不是一排图标 */
-.partnersStack .partnerLogo {
-  background: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 0 0 2px var(--bg-primary);
-  border-radius: 50%;
-
-  img {
-    width: 60%;
-    height: 60%;
-  }
-
-  & + .partnerLogo {
-    margin-left: -4px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .partners:hover:not(:disabled) {
-    border-color: color-mix(in srgb, var(--amber-color) 45%, var(--border-color));
-    box-shadow: none;
-  }
-}
-
 @include mobile {
   .bar {
     flex-wrap: wrap;
@@ -219,26 +143,11 @@
 
   .strip {
     flex-basis: 100%;
-  }
-
-  .partners {
-    margin-top: 8px;
-    height: 32px;
-  }
-
-  .partners {
-    margin-left: 0;
-  }
-}
+  }}
 
 @media (prefers-reduced-motion: reduce) {
   .tab,
   .tab::after,
   .partners {
     transition: none;
-  }
-
-  .partners:active:not(:disabled) {
-    transform: none;
-  }
-}
+  }}

@@ -62,7 +62,7 @@ $lane-width: 210px;
     color: var(--text-secondary);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--radius-md);
     cursor: pointer;
     transition: all $transition-fast;
 

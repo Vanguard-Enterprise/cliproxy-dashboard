@@ -849,7 +849,7 @@
     "xai_callback_state_missing": "Thiếu state cho lần đăng nhập xAI này. Hãy bắt đầu đăng nhập xAI lại, sau đó gửi mã.",
     "oauth_callback_label": "URL callback",
     "oauth_callback_placeholder": "http://localhost:1455/auth/callback?code=...&state=...",
-    "oauth_callback_hint": "Chế độ trình duyệt từ xa: sau khi provider chuyển hướng đến http://localhost:..., hãy sao chép URL đầy đủ và gửi tại đây.",
+    "oauth_callback_hint": "Đăng nhập từ thiết bị khác? Sau khi cấp quyền, trình duyệt sẽ chuyển tới trang http://localhost không tải được. Hãy sao chép toàn bộ URL trên thanh địa chỉ và dán vào đây.",
     "oauth_callback_button": "Gửi URL callback",
     "oauth_callback_required": "Vui lòng dán URL chuyển hướng đầy đủ trước.",
     "oauth_callback_success": "Đã gửi URL callback. Tiếp tục chờ xác thực.",

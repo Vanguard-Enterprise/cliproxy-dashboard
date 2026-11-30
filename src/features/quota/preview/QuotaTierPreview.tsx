@@ -1,5 +1,5 @@
 /**
- * DEV-ONLY preview: plan tiers (standard / premium=gold / flagship=Hetian jade with gold bezel).
+ * DEV-ONLY preview: plan tiers (standard / premium / flagship).
  *
  * Registered in App.tsx only when `import.meta.env.DEV` is true, outside the
  * auth guard, so it can be opened without a backend or real accounts:

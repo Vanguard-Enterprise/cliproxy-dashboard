@@ -65,8 +65,9 @@
   height: 38px;
   flex-shrink: 0;
   border-radius: 8px;
-  background: var(--text-primary);
-  color: var(--bg-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
 }
 
 .copy {
@@ -89,7 +90,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 2px 7px;
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -142,7 +143,7 @@
   border-radius: 50%;
   border: 1px solid var(--border-color);
   background: var(--floating-surface, var(--bg-secondary));
-  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   font-weight: 600;
   color: var(--text-secondary);

@@ -951,7 +951,7 @@
     "xai_callback_state_missing": "이번 xAI 로그인의 state 값이 없습니다. xAI 로그인을 다시 시작한 후 코드를 제출하세요.",
     "oauth_callback_label": "콜백 URL",
     "oauth_callback_placeholder": "http://localhost:1455/auth/callback?code=...&state=...",
-    "oauth_callback_hint": "원격 브라우저 모드: 공급자가 http://localhost:... 로 리디렉션한 후 전체 URL을 복사하여 여기에 제출하세요.",
+    "oauth_callback_hint": "다른 기기에서 로그인하나요? 승인 후 브라우저가 열리지 않는 http://localhost 페이지로 이동합니다. 주소창의 전체 URL을 복사해 여기에 붙여 넣으세요.",
     "oauth_callback_button": "콜백 URL 제출",
     "oauth_callback_required": "먼저 전체 리디렉션 URL을 붙여넣으세요.",
     "oauth_callback_success": "콜백 URL이 제출되었습니다. 계속해서 인증을 기다려 주세요.",
