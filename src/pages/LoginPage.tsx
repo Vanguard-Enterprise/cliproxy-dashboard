@@ -198,10 +198,11 @@ export function LoginPage() {
           const stored = useAuthStore.getState();
           // Pocket ID is only offered when the dashboard talks to its own origin.
           const offerBase = stored.apiBase || detectedBase;
+          // Reuse the restore probe when it already ran, so a slow gateway is not waited on twice.
           const probe =
             resolveLoginOffer('signed-out', offerBase, detectedBase) === 'key-only'
               ? 'unavailable'
-              : await probeSessionGateway();
+              : (stored.restoreGatewayProbe ?? (await probeSessionGateway()));
           const offer = resolveLoginOffer(probe, offerBase, detectedBase);
           if (offer === 'auto-session') {
             setAutoLoading(true);

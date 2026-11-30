@@ -21,6 +21,7 @@ import {
   isSameOriginBase,
   probeSessionGateway,
   resolveUnauthorizedAction,
+  type SessionGatewayState,
 } from '@/services/api/sessionGateway';
 
 interface AuthStoreState extends AuthState {
@@ -28,6 +29,8 @@ interface AuthStoreState extends AuthState {
 
   /** Set when a Pocket ID session ended with a 401; the login page explains it instead of a key error. */
   sessionExpired: boolean;
+  /** The `/oauth2/auth` answer from the last restore, so the login page does not probe twice. */
+  restoreGatewayProbe: SessionGatewayState | null;
 
   // 操作
   login: (credentials: LoginCredentials) => Promise<void>;
@@ -86,6 +89,7 @@ export const useAuthStore = create<AuthStoreState>()(
       authMode: 'key',
       sessionEmail: null,
       sessionExpired: false,
+      restoreGatewayProbe: null,
       rememberPassword: false,
       serverVersion: null,
       serverBuildDate: null,
@@ -99,9 +103,12 @@ export const useAuthStore = create<AuthStoreState>()(
         restoreSessionPromise = (async () => {
           const wasLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
           const ownBase = detectApiBaseFromLocation();
+          set({ restoreGatewayProbe: null });
           if (shouldAttemptSessionRestore(wasLoggedIn, get().authMode, get().apiBase, ownBase)) {
             // Re-check the Pocket ID session before touching the management API.
-            if ((await probeSessionGateway()) !== 'signed-in') {
+            const probe = await probeSessionGateway();
+            set({ restoreGatewayProbe: probe });
+            if (probe !== 'signed-in') {
               localStorage.removeItem('isLoggedIn');
               return false;
             }

@@ -306,6 +306,36 @@ describe('auth store session handling', () => {
     );
   });
 
+  test('a session restore keeps its probe answer for the login page', async () => {
+    const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+    const originalFetch = globalThis.fetch;
+    const probes: string[] = [];
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: {
+        location: { protocol: 'https:', hostname: 'cliproxy.example.com', port: '' },
+      },
+    });
+    globalThis.fetch = (async (input: string) => {
+      probes.push(String(input));
+      return { status: 401 };
+    }) as unknown as typeof fetch;
+    try {
+      useAuthStore.getState().logout();
+      useAuthStore.setState({ apiBase: OWN, authMode: 'session' });
+      values.set('isLoggedIn', 'true');
+
+      expect(await useAuthStore.getState().restoreSession()).toBe(false);
+      expect(useAuthStore.getState().restoreGatewayProbe).toBe('signed-out');
+      expect(probes).toEqual(['/oauth2/auth']);
+      expect(values.has('isLoggedIn')).toBe(false);
+    } finally {
+      globalThis.fetch = originalFetch;
+      if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+      else Reflect.deleteProperty(globalThis, 'window');
+    }
+  });
+
   test('an expired session clears local state and flags it, without a key', () => {
     useAuthStore.setState({
       isAuthenticated: true,
