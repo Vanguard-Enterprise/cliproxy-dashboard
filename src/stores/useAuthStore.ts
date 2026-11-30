@@ -31,6 +31,8 @@ interface AuthStoreState extends AuthState {
   sessionExpired: boolean;
   /** The `/oauth2/auth` answer from the last restore, so the login page does not probe twice. */
   restoreGatewayProbe: SessionGatewayState | null;
+  /** Why the session restore failed after a signed-in probe, so the login page does not retry. */
+  restoreSessionError: unknown;
 
   // 操作
   login: (credentials: LoginCredentials) => Promise<void>;
@@ -90,6 +92,7 @@ export const useAuthStore = create<AuthStoreState>()(
       sessionEmail: null,
       sessionExpired: false,
       restoreGatewayProbe: null,
+      restoreSessionError: null,
       rememberPassword: false,
       serverVersion: null,
       serverBuildDate: null,
@@ -103,7 +106,7 @@ export const useAuthStore = create<AuthStoreState>()(
         restoreSessionPromise = (async () => {
           const wasLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
           const ownBase = detectApiBaseFromLocation();
-          set({ restoreGatewayProbe: null });
+          set({ restoreGatewayProbe: null, restoreSessionError: null });
           if (shouldAttemptSessionRestore(wasLoggedIn, get().authMode, get().apiBase, ownBase)) {
             // Re-check the Pocket ID session before touching the management API.
             const probe = await probeSessionGateway();
@@ -116,6 +119,7 @@ export const useAuthStore = create<AuthStoreState>()(
               return await get().loginWithSession();
             } catch (error) {
               console.warn('Session restore failed:', error);
+              set({ restoreSessionError: error });
               return false;
             }
           }

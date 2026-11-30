@@ -204,7 +204,18 @@ export function LoginPage() {
               ? 'unavailable'
               : (stored.restoreGatewayProbe ?? (await probeSessionGateway()));
           const offer = resolveLoginOffer(probe, offerBase, detectedBase);
-          if (offer === 'auto-session') {
+          // A 401 marks the session expired in the store; other failures are shown above
+          // the closed key form, since they are not key errors.
+          const showSessionFailure = (err: unknown) => {
+            if ((err as Partial<ApiError>)?.status !== 401) {
+              setSessionError(getLocalizedErrorMessage(err, t));
+            }
+          };
+          if (offer === 'auto-session' && stored.restoreSessionError) {
+            // The restore already tried this session and failed; offer the choice instead.
+            showSessionFailure(stored.restoreSessionError);
+            setGateway('signed-out');
+          } else if (offer === 'auto-session') {
             setAutoLoading(true);
             try {
               if (await loginWithSession()) {
@@ -215,11 +226,7 @@ export function LoginPage() {
                 return;
               }
             } catch (err: unknown) {
-              // A 401 marks the session expired in the store; other failures are shown above
-              // the closed key form, since they are not key errors.
-              if ((err as Partial<ApiError>)?.status !== 401) {
-                setSessionError(getLocalizedErrorMessage(err, t));
-              }
+              showSessionFailure(err);
             }
             setGateway('signed-out');
           } else {

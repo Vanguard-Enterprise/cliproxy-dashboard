@@ -17,6 +17,7 @@ import {
   resolveUnauthorizedAction,
 } from '@/services/api/sessionGateway';
 import { shouldAttemptSessionRestore, useAuthStore } from '@/stores/useAuthStore';
+import { useConfigStore } from '@/stores/useConfigStore';
 
 const OWN = 'https://cliproxy.example.com';
 
@@ -330,6 +331,43 @@ describe('auth store session handling', () => {
       expect(probes).toEqual(['/oauth2/auth']);
       expect(values.has('isLoggedIn')).toBe(false);
     } finally {
+      globalThis.fetch = originalFetch;
+      if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+      else Reflect.deleteProperty(globalThis, 'window');
+    }
+  });
+
+  test('a failed session restore is recorded so the login page does not retry it', async () => {
+    const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+    const originalFetch = globalThis.fetch;
+    const originalFetchConfig = useConfigStore.getState().fetchConfig;
+    const failure = Object.assign(new Error('backend failed'), { status: 500 });
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: {
+        location: { protocol: 'https:', hostname: 'cliproxy.example.com', port: '' },
+      },
+    });
+    globalThis.fetch = (async () => ({ status: 202 })) as unknown as typeof fetch;
+    useConfigStore.setState({
+      fetchConfig: async () => {
+        throw failure;
+      },
+    });
+    const warn = console.warn;
+    console.warn = () => undefined;
+    try {
+      useAuthStore.getState().logout();
+      useAuthStore.setState({ apiBase: OWN, authMode: 'session' });
+      values.set('isLoggedIn', 'true');
+
+      expect(await useAuthStore.getState().restoreSession()).toBe(false);
+      expect(useAuthStore.getState().restoreGatewayProbe).toBe('signed-in');
+      expect(useAuthStore.getState().restoreSessionError).toBe(failure);
+      expect(useAuthStore.getState().isAuthenticated).toBe(false);
+    } finally {
+      console.warn = warn;
+      useConfigStore.setState({ fetchConfig: originalFetchConfig });
       globalThis.fetch = originalFetch;
       if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
       else Reflect.deleteProperty(globalThis, 'window');
