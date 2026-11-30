@@ -94,11 +94,18 @@
     "error_cors": "跨域請求被阻擋，請檢查伺服器設定",
     "error_ssl": "SSL/TLS 憑證驗證失敗",
     "title": "登入",
-    "subtitle": "使用設定中的管理金鑰連線 CLI Proxy API。"
+    "subtitle": "使用設定中的管理金鑰連線 CLI Proxy API。",
+    "session_sign_in": "使用 Pocket ID 登入",
+    "session_redirecting": "正在開啟 Pocket ID...",
+    "session_subtitle": "使用 Pocket ID 帳號登入，管理金鑰只保存在伺服器上。",
+    "session_divider": "或",
+    "use_management_key": "使用管理金鑰",
+    "session_expired": "Pocket ID 工作階段已結束，請重新登入。"
   },
   "header": {
     "refresh_all": "全部重新整理",
-    "logout": "登出"
+    "logout": "登出",
+    "signed_in_as": "已登入：{{email}}"
   },
   "connection": {
     "status": "連線狀態:"

@@ -94,11 +94,18 @@
     "error_cors": "교차 출처 요청(CORS)이 차단되었습니다. 서버 설정을 확인하세요",
     "error_ssl": "SSL/TLS 인증서 확인에 실패했습니다",
     "title": "로그인",
-    "subtitle": "설정의 관리 키로 CLI Proxy API에 연결합니다."
+    "subtitle": "설정의 관리 키로 CLI Proxy API에 연결합니다.",
+    "session_sign_in": "Pocket ID로 로그인",
+    "session_redirecting": "Pocket ID를 여는 중...",
+    "session_subtitle": "Pocket ID 계정으로 로그인합니다. 관리 키는 서버에만 보관됩니다.",
+    "session_divider": "또는",
+    "use_management_key": "관리 키 사용",
+    "session_expired": "Pocket ID 세션이 종료되었습니다. 계속하려면 다시 로그인하세요."
   },
   "header": {
     "refresh_all": "모두 새로 고침",
-    "logout": "로그아웃"
+    "logout": "로그아웃",
+    "signed_in_as": "로그인 계정: {{email}}"
   },
   "connection": {
     "status": "연결 상태:"

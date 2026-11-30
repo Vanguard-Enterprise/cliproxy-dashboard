@@ -4,7 +4,7 @@
  */
 
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
-import type { ApiClientConfig, ApiError } from '@/types';
+import type { ApiClientConfig, ApiError, AuthMode } from '@/types';
 import {
   BUILD_DATE_HEADER_KEYS,
   CPA_BUILD_DATE_HEADER_KEYS,
@@ -15,11 +15,13 @@ import {
 } from '@/utils/constants';
 import { computeApiUrl } from '@/utils/connection';
 import { parseApiErrorResponse } from './apiError';
+import { buildAuthHeaders } from './sessionGateway';
 
 class ApiClient {
   private instance: AxiosInstance;
   private apiBase: string = '';
   private managementKey: string = '';
+  private authMode: AuthMode = 'key';
   private connectionRevision = 0;
 
   constructor(private readonly emitEvents: () => boolean = () => true) {
@@ -38,11 +40,19 @@ class ApiClient {
    */
   setConfig(config: ApiClientConfig): void {
     const apiBase = computeApiUrl(config.apiBase);
-    if (apiBase !== this.apiBase || config.managementKey !== this.managementKey) {
+    const authMode: AuthMode = config.authMode ?? 'key';
+    // Session mode never holds a key, even if a caller passes one.
+    const managementKey = authMode === 'session' ? '' : config.managementKey;
+    if (
+      apiBase !== this.apiBase ||
+      managementKey !== this.managementKey ||
+      authMode !== this.authMode
+    ) {
       this.connectionRevision += 1;
     }
     this.apiBase = apiBase;
-    this.managementKey = config.managementKey;
+    this.managementKey = managementKey;
+    this.authMode = authMode;
 
     if (config.timeout) {
       this.instance.defaults.timeout = config.timeout;
@@ -62,6 +72,7 @@ class ApiClient {
     const client = new ApiClient(() => this.connectionRevision === revision && isCurrent());
     client.apiBase = this.apiBase;
     client.managementKey = this.managementKey;
+    client.authMode = this.authMode;
     client.instance.defaults.timeout = this.instance.defaults.timeout;
     return client;
   }
@@ -127,9 +138,17 @@ class ApiClient {
         // Set baseURL
         config.baseURL = this.apiBase;
 
-        // Add authorization header
-        if (this.managementKey) {
-          config.headers.Authorization = `Bearer ${this.managementKey}`;
+        // Key mode adds the bearer key. Session mode sends no key header, so the gateway
+        // routes the request through oauth2-proxy, which authenticates the same-origin cookie.
+        if (this.authMode === 'session') {
+          config.headers.delete('Authorization');
+          config.headers.delete('X-Management-Key');
+          config.withCredentials = true;
+        }
+        for (const [name, value] of Object.entries(
+          buildAuthHeaders(this.authMode, this.managementKey)
+        )) {
+          config.headers.set(name, value);
         }
 
         return config;
@@ -184,9 +203,12 @@ class ApiClient {
       apiError.details = responseData;
       apiError.data = responseData;
 
-      // Dispatch logout for unauthorized responses
+      // Dispatch logout for unauthorized responses. The mode lets listeners tell a rejected key
+      // from an expired Pocket ID session.
       if (this.emitEvents() && error.response?.status === 401) {
-        window.dispatchEvent(new Event('unauthorized'));
+        window.dispatchEvent(
+          new CustomEvent('unauthorized', { detail: { authMode: this.authMode } })
+        );
       }
 
       return apiError;

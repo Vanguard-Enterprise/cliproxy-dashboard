@@ -94,11 +94,18 @@
     "error_cors": "Cross-origin request blocked, please check server configuration",
     "error_ssl": "SSL/TLS certificate verification failed",
     "title": "Sign in",
-    "subtitle": "Connect to CLI Proxy API with the management key from its config."
+    "subtitle": "Connect to CLI Proxy API with the management key from its config.",
+    "session_sign_in": "Sign in with Pocket ID",
+    "session_redirecting": "Opening Pocket ID...",
+    "session_subtitle": "Sign in with your Pocket ID account. The management key stays on the server.",
+    "session_divider": "or",
+    "use_management_key": "Use management key",
+    "session_expired": "Your Pocket ID session has ended. Sign in again to continue."
   },
   "header": {
     "refresh_all": "Refresh All",
-    "logout": "Logout"
+    "logout": "Logout",
+    "signed_in_as": "Signed in as {{email}}"
   },
   "connection": {
     "status": "Connection Status:"

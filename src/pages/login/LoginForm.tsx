@@ -15,6 +15,10 @@ export interface LoginFormProps {
   loading: boolean;
   success?: boolean;
   error: string;
+  /** Secondary when another sign-in method is the primary action on the page. */
+  submitVariant?: 'primary' | 'secondary';
+  /** Focus the key field on mount. Off when the form opens from a disclosure the user clicked. */
+  autoFocusKey?: boolean;
   onApiBaseChange: (value: string) => void;
   onEditingBaseChange: (value: boolean) => void;
   onManagementKeyChange: (value: string) => void;
@@ -33,6 +37,8 @@ export function LoginForm({
   loading,
   success = false,
   error,
+  submitVariant = 'primary',
+  autoFocusKey = true,
   onApiBaseChange,
   onEditingBaseChange,
   onManagementKeyChange,
@@ -113,7 +119,7 @@ export function LoginForm({
             type={showKey ? 'text' : 'password'}
             name="cpa-management-key"
             autoComplete="current-password"
-            autoFocus={!editingBase}
+            autoFocus={autoFocusKey && !editingBase}
             spellCheck={false}
             placeholder={t('login.management_key_placeholder')}
             readOnly={locked}
@@ -148,6 +154,7 @@ export function LoginForm({
         <button
           type="submit"
           className={styles.submit}
+          data-variant={submitVariant === 'secondary' ? 'secondary' : undefined}
           disabled={locked}
           aria-busy={loading}
           data-state={success ? 'success' : loading ? 'loading' : undefined}

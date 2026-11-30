@@ -3,10 +3,13 @@
  * 基于原项目 src/core/api-client.js 和各模块 API
  */
 
+import type { AuthMode } from './auth';
+
 // API 客户端配置
 export interface ApiClientConfig {
   apiBase: string;
   managementKey: string;
+  authMode?: AuthMode;
   timeout?: number;
 }
 

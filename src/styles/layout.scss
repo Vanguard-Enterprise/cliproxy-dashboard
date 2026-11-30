@@ -142,6 +142,23 @@
     color: var(--text-secondary);
   }
 
+  .header-context-identity {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    padding-left: 8px;
+    border-left: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  .header-context-identity-text {
+    min-width: 0;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .header-actions {
     display: inline-flex;
     align-items: center;
@@ -826,7 +843,8 @@
       display: inline-flex;
     }
 
-    .header-context-version {
+    .header-context-version,
+    .header-context-identity {
       display: none;
     }
 

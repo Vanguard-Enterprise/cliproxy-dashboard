@@ -320,7 +320,10 @@ export function MainLayout() {
   const { showNotification } = useNotificationStore();
   const location = useLocation();
 
-  const logout = useAuthStore((state) => state.logout);
+  const signOut = useAuthStore((state) => state.signOut);
+  const sessionEmail = useAuthStore((state) =>
+    state.authMode === 'session' ? state.sessionEmail : null
+  );
   const connectionStatus = useAuthStore((state) => state.connectionStatus);
   const apiBase = useAuthStore((state) => state.apiBase);
   const serverVersion = useAuthStore((state) => state.serverVersion);
@@ -1050,6 +1053,19 @@ export function MainLayout() {
           </span>
           <span className="header-context-host">{formatHost(apiBase)}</span>
           {serverVersion ? <span className="header-context-version">{serverVersion}</span> : null}
+          {sessionEmail ? (
+            <span
+              className="header-context-identity"
+              title={t('header.signed_in_as', { email: sessionEmail })}
+            >
+              <span className="visually-hidden">
+                {t('header.signed_in_as', { email: sessionEmail })}
+              </span>
+              <span className="header-context-identity-text" aria-hidden="true">
+                {sessionEmail}
+              </span>
+            </span>
+          ) : null}
         </div>
 
         <div className="header-actions floating-actions">
@@ -1168,7 +1184,7 @@ export function MainLayout() {
               </div>
             )}
           </div>
-          <Button variant="ghost" size="sm" onClick={logout} title={t('header.logout')}>
+          <Button variant="ghost" size="sm" onClick={signOut} title={t('header.logout')}>
             {headerIcons.logout}
           </Button>
         </div>

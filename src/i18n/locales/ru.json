@@ -94,11 +94,18 @@
     "error_cors": "Блокировка CORS, проверьте конфигурацию сервера",
     "error_ssl": "Ошибка проверки SSL/TLS сертификата",
     "title": "Вход",
-    "subtitle": "Подключитесь к CLI Proxy API с ключом управления из его конфигурации."
+    "subtitle": "Подключитесь к CLI Proxy API с ключом управления из его конфигурации.",
+    "session_sign_in": "Войти через Pocket ID",
+    "session_redirecting": "Открываем Pocket ID...",
+    "session_subtitle": "Войдите с учётной записью Pocket ID. Ключ управления остаётся на сервере.",
+    "session_divider": "или",
+    "use_management_key": "Использовать ключ управления",
+    "session_expired": "Сеанс Pocket ID завершён. Войдите снова, чтобы продолжить."
   },
   "header": {
     "refresh_all": "Обновить всё",
-    "logout": "Выйти"
+    "logout": "Выйти",
+    "signed_in_as": "Вход выполнен: {{email}}"
   },
   "connection": {
     "status": "Статус подключения:"
