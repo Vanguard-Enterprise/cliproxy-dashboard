@@ -242,6 +242,26 @@ describe('auth store session handling', () => {
     expect(keyPersisted.managementKey).toBe('fixture-only');
   });
 
+  test('session mode sign-out also ends the Pocket ID session', () => {
+    const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+    const assigned: string[] = [];
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: {
+        location: { pathname: '/management.html', assign: (url: string) => assigned.push(url) },
+      },
+    });
+    try {
+      useAuthStore.setState({ isAuthenticated: true, apiBase: OWN, authMode: 'session' });
+      useAuthStore.getState().signOut();
+      expect(useAuthStore.getState().isAuthenticated).toBe(false);
+      expect(assigned).toEqual(['/oauth2/sign_out?rd=%2Fmanagement.html']);
+    } finally {
+      if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+      else Reflect.deleteProperty(globalThis, 'window');
+    }
+  });
+
   test('key mode sign-out stays a local logout', () => {
     useAuthStore.setState({ isAuthenticated: true, apiBase: OWN, authMode: 'key' });
     // No window in this environment: a session sign-out would need window.location.
