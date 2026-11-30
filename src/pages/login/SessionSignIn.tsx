@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IconChevronDown, IconInfo, IconLock } from '@/components/ui/icons';
+import { IconAlertTriangle, IconChevronDown, IconInfo, IconLock } from '@/components/ui/icons';
 import styles from './LoginForm.module.scss';
 
 export interface SessionSignInProps {
@@ -8,6 +8,8 @@ export interface SessionSignInProps {
   redirecting: boolean;
   /** The previous Pocket ID session ended with a 401. */
   expired: boolean;
+  /** A failed automatic session connection, shown outside the key form. */
+  error?: string;
   keyFormOpen: boolean;
   onSignIn: () => void;
   onKeyFormOpenChange: (open: boolean) => void;
@@ -19,6 +21,7 @@ export interface SessionSignInProps {
 export function SessionSignIn({
   redirecting,
   expired,
+  error = '',
   keyFormOpen,
   onSignIn,
   onKeyFormOpenChange,
@@ -55,6 +58,12 @@ export function SessionSignIn({
             <span>{redirecting ? t('login.session_redirecting') : t('login.session_sign_in')}</span>
           </span>
         </button>
+        {error && (
+          <p className={styles.error} role="alert" title={error}>
+            <IconAlertTriangle size={14} aria-hidden="true" />
+            <span>{error}</span>
+          </p>
+        )}
       </div>
 
       <div className={styles.divider} data-stagger aria-hidden="true">

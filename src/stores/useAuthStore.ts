@@ -32,7 +32,8 @@ interface AuthStoreState extends AuthState {
   // 操作
   login: (credentials: LoginCredentials) => Promise<void>;
   /** Connects through the Pocket ID gateway on the dashboard's own origin, without a key. */
-  loginWithSession: () => Promise<void>;
+  /** Resolves false when a newer connection replaced this attempt before it finished. */
+  loginWithSession: () => Promise<boolean>;
   /** Clears local connection state only. */
   logout: () => void;
   /** User sign-out: key mode is a local logout, session mode also ends the Pocket ID session. */
@@ -105,8 +106,7 @@ export const useAuthStore = create<AuthStoreState>()(
               return false;
             }
             try {
-              await get().loginWithSession();
-              return true;
+              return await get().loginWithSession();
             } catch (error) {
               console.warn('Session restore failed:', error);
               return false;
@@ -228,6 +228,7 @@ export const useAuthStore = create<AuthStoreState>()(
 
       loginWithSession: async () => {
         const apiBase = detectApiBaseFromLocation();
+        let revision = apiClient.getConnectionRevision();
         try {
           set({
             connectionStatus: 'connecting',
@@ -241,8 +242,10 @@ export const useAuthStore = create<AuthStoreState>()(
           });
           clearConnectionCaches();
           apiClient.setConfig({ apiBase, managementKey: '', authMode: 'session' });
-          const revision = apiClient.getConnectionRevision();
+          revision = apiClient.getConnectionRevision();
           await useConfigStore.getState().fetchConfig(true);
+          // A logout or another login replaced this attempt while it waited.
+          if (revision !== apiClient.getConnectionRevision()) return false;
 
           set({
             isAuthenticated: true,
@@ -260,7 +263,9 @@ export const useAuthStore = create<AuthStoreState>()(
             }
             set({ sessionEmail: info?.email ?? info?.name ?? null });
           });
+          return true;
         } catch (error: unknown) {
+          if (revision !== apiClient.getConnectionRevision()) return false;
           set({ connectionStatus: 'error' });
           throw error;
         }

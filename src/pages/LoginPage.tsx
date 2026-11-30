@@ -137,6 +137,7 @@ export function LoginPage() {
   const [gateway, setGateway] = useState<GatewayView>('checking');
   const [keyFormOpen, setKeyFormOpen] = useState(false);
   const [redirectingToSession, setRedirectingToSession] = useState(false);
+  const [sessionError, setSessionError] = useState('');
 
   const startReveal = useLoginTransitionStore((state) => state.startReveal);
   const exitTimersRef = useRef<number[]>([]);
@@ -205,19 +206,21 @@ export function LoginPage() {
           if (offer === 'auto-session') {
             setAutoLoading(true);
             try {
-              await loginWithSession();
-              setAutoLoginSuccess(true);
-              const { splashMin } = getLoginTransitionTimings(prefersReducedMotion());
-              const elapsed = performance.now() - splashStartedAt;
-              leaveTo(redirectTarget, Math.max(0, splashMin - elapsed));
-              return;
-            } catch (err: unknown) {
-              // A 401 marks the session expired in the store; other failures are shown as is.
-              if ((err as Partial<ApiError>)?.status !== 401) {
-                setError(getLocalizedErrorMessage(err, t));
+              if (await loginWithSession()) {
+                setAutoLoginSuccess(true);
+                const { splashMin } = getLoginTransitionTimings(prefersReducedMotion());
+                const elapsed = performance.now() - splashStartedAt;
+                leaveTo(redirectTarget, Math.max(0, splashMin - elapsed));
+                return;
               }
-              setGateway('signed-out');
+            } catch (err: unknown) {
+              // A 401 marks the session expired in the store; other failures are shown above
+              // the closed key form, since they are not key errors.
+              if ((err as Partial<ApiError>)?.status !== 401) {
+                setSessionError(getLocalizedErrorMessage(err, t));
+              }
             }
+            setGateway('signed-out');
           } else {
             setGateway(offer === 'offer-session' ? 'signed-out' : 'unavailable');
           }
@@ -242,6 +245,7 @@ export function LoginPage() {
   const handleSessionSignIn = useCallback(() => {
     if (redirectingToSession) return;
     setRedirectingToSession(true);
+    setSessionError('');
     useAuthStore.setState({ sessionExpired: false });
     window.location.assign(buildSignInUrl(window.location.pathname, redirectTarget));
   }, [redirectTarget, redirectingToSession]);
@@ -362,6 +366,7 @@ export function LoginPage() {
               <SessionSignIn
                 redirecting={redirectingToSession}
                 expired={sessionExpired}
+                error={sessionError}
                 keyFormOpen={keyFormOpen}
                 onSignIn={handleSessionSignIn}
                 onKeyFormOpenChange={setKeyFormOpen}

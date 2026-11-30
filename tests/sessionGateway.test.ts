@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import type { AxiosAdapter } from 'axios';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import '@/i18n';
+import { SessionSignIn } from '@/pages/login/SessionSignIn';
 import { apiClient } from '@/services/api/client';
 import {
   buildAuthHeaders,
@@ -167,6 +171,105 @@ describe('api client in session mode', () => {
     expect(events).toEqual([{ type: 'unauthorized', detail: { authMode: 'session' } }]);
     expect(resolveUnauthorizedAction('session')).toBe('session-expired');
     expect(resolveUnauthorizedAction('key')).toBe('logout');
+  });
+});
+
+describe('stale 401s across a mode switch', () => {
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  afterEach(() => {
+    apiClient.setConfig({ apiBase: '', managementKey: '' });
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+
+  const captureEvents = () => {
+    const events: unknown[] = [];
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: {
+        dispatchEvent: (event: Event) => {
+          events.push((event as CustomEvent).detail);
+          return true;
+        },
+      },
+    });
+    return events;
+  };
+
+  /** An adapter whose 401 is released by the test, after the request has been sent. */
+  const pending401 = () => {
+    let fail: () => void = () => undefined;
+    let markSent: () => void = () => undefined;
+    const sent = new Promise<void>((resolve) => {
+      markSent = resolve;
+    });
+    const adapter: AxiosAdapter = (config) =>
+      new Promise((_resolve, reject) => {
+        fail = () =>
+          reject({
+            isAxiosError: true,
+            message: 'Unauthorized',
+            config,
+            response: { status: 401 },
+          });
+        markSent();
+      });
+    return { adapter, sent, fail: () => fail() };
+  };
+
+  test('a session 401 that lands after switching to key mode is not reported', async () => {
+    const events = captureEvents();
+    apiClient.setConfig({ apiBase: OWN, managementKey: '', authMode: 'session' });
+    const request = pending401();
+    const inflight = apiClient.get('/config', { adapter: request.adapter });
+    await request.sent;
+    apiClient.setConfig({ apiBase: OWN, managementKey: 'fixture-only' });
+    request.fail();
+    await expect(inflight).rejects.toMatchObject({ status: 401 });
+    expect(events).toEqual([]);
+  });
+
+  test('a key 401 that lands after switching to session mode is not reported', async () => {
+    const events = captureEvents();
+    apiClient.setConfig({ apiBase: OWN, managementKey: 'fixture-only' });
+    const request = pending401();
+    const inflight = apiClient.get('/config', { adapter: request.adapter });
+    await request.sent;
+    apiClient.setConfig({ apiBase: OWN, managementKey: '', authMode: 'session' });
+    request.fail();
+    await expect(inflight).rejects.toMatchObject({ status: 401 });
+    expect(events).toEqual([]);
+  });
+});
+
+describe('session sign-in view', () => {
+  const render = (props: Partial<Parameters<typeof SessionSignIn>[0]> = {}) =>
+    renderToStaticMarkup(
+      createElement(
+        SessionSignIn,
+        {
+          redirecting: false,
+          expired: false,
+          keyFormOpen: false,
+          onSignIn: () => undefined,
+          onKeyFormOpenChange: () => undefined,
+          ...props,
+        },
+        createElement('form', { id: 'key-form' })
+      )
+    );
+
+  test('keeps the key form behind a closed disclosure', () => {
+    const markup = render();
+    expect(markup).toContain('aria-expanded="false"');
+    expect(markup).not.toContain('key-form');
+  });
+
+  test('shows a failed automatic connection while the key form is closed', () => {
+    const markup = render({ error: 'HTTP 500: backend failed' });
+    expect(markup).toContain('role="alert"');
+    expect(markup).toContain('HTTP 500: backend failed');
+    expect(markup).not.toContain('key-form');
   });
 });
 

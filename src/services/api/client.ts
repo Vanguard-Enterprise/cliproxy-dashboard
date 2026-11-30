@@ -17,6 +17,14 @@ import { computeApiUrl } from '@/utils/connection';
 import { parseApiErrorResponse } from './apiError';
 import { buildAuthHeaders } from './sessionGateway';
 
+/** The connection a request was sent under, so a late 401 is judged by its own mode. */
+interface RequestConnection {
+  authMode: AuthMode;
+  revision: number;
+}
+
+const requestConnections = new WeakMap<object, RequestConnection>();
+
 class ApiClient {
   private instance: AxiosInstance;
   private apiBase: string = '';
@@ -137,6 +145,10 @@ class ApiClient {
       (config) => {
         // Set baseURL
         config.baseURL = this.apiBase;
+        requestConnections.set(config, {
+          authMode: this.authMode,
+          revision: this.connectionRevision,
+        });
 
         // Key mode adds the bearer key. Session mode sends no key header, so the gateway
         // routes the request through oauth2-proxy, which authenticates the same-origin cookie.
@@ -204,10 +216,18 @@ class ApiClient {
       apiError.data = responseData;
 
       // Dispatch logout for unauthorized responses. The mode lets listeners tell a rejected key
-      // from an expired Pocket ID session.
-      if (this.emitEvents() && error.response?.status === 401) {
+      // from an expired Pocket ID session. A 401 for a request sent under an earlier connection
+      // is stale and must not end the current one.
+      const sent = error.config ? requestConnections.get(error.config) : undefined;
+      if (
+        this.emitEvents() &&
+        error.response?.status === 401 &&
+        (!sent || sent.revision === this.connectionRevision)
+      ) {
         window.dispatchEvent(
-          new CustomEvent('unauthorized', { detail: { authMode: this.authMode } })
+          new CustomEvent('unauthorized', {
+            detail: { authMode: sent?.authMode ?? this.authMode },
+          })
         );
       }
 
