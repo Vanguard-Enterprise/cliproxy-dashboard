@@ -919,7 +919,6 @@
     "kimi_ai_oauth_polling_error": "Kimlik Doğrulama Durumu Kontrol Edilemedi:",
     "kimi_oauth_title": "Kimi Çin (kimi.com)",
     "kimi_oauth_button": "Kimi Çin Hesabına Giriş Yap",
-    "kimi_sign_up_button": "Hemen Kaydol",
     "kimi_oauth_hint": "Yalnızca kimi.com (Çin) Hesapları İçin; Uluslararası Hesaplar kimi.ai Girişini Kullanır.",
     "kimi_open_link": "Bağlantıyı Aç",
     "kimi_copy_link": "Bağlantıyı Kopyala",
@@ -976,10 +975,6 @@
     "remote_access_disabled": "Bu Giriş Yöntemi Uzak Erişim için Kullanılamaz. Lütfen localhost Üzerinden Eriş.",
     "kimi_oauth_name": "Kimi Çin",
     "kimi_ai_oauth_name": "Kimi Uluslararası",
-    "sponsor_site_china": "Çin",
-    "sponsor_site_international": "Uluslararası",
-    "sponsor_kimi_caption": "Aygıt Koduyla Giriş · Hesaplar Site Başına Ayrıdır",
-    "sponsor_sign_up": "Açık Platforma Katıl",
     "method_device": "Aygıt Kodu",
     "method_browser": "Tarayıcıyla Giriş",
     "method_plugin": "Eklenti",
@@ -1002,7 +997,6 @@
     "login_proxy_clear": "Temizle",
     "login_proxy_invalid": "Geçersiz proxy URL'si. Bir ana bilgisayarla birlikte http, https, socks5 veya socks5h kullanın (socks5 için port gerekir); yol veya sorgu eklemeyin.",
     "login_proxy_in_use": "Giriş proxy üzerinden yapılıyor",
-    "sign_up_prompt": "Henüz Hesap Yok Mu?",
     "copied": "Kopyalandı"
   },
   "stats": {
@@ -1444,7 +1438,6 @@
         "network": {
           "title": "Ağ Yapılandırması",
           "proxy_url": "Proxy URL",
-          "proxy_url_sponsor_hint": "Uygun Proxy Yok Mu?",
           "request_retry": "İstek Yeniden Deneme Sayısı",
           "max_retry_credentials": "En Fazla Yeniden Deneme Kimlik Bilgisi",
           "max_retry_credentials_hint": "Ayarlanmamış Bırakmak için Boş Bırak. Kullanılabilir Tüm Kimlik Bilgilerini Denemek için 0 veya Negatif Tam Sayı Ayarla.",
@@ -2213,10 +2206,7 @@
     "sponsor": {
       "protocolSummary": "Anthropic / OpenAI / Gemini / Codex API (Responses)",
       "detailHint": "{{provider}} Protokole Göre Eşleşen API Anahtarı Yapılandırmalarına Yazılır. Bu Görünüm Onları Birlikte Yönetir.",
-      "registerLink": "Buradan Kaydol",
-      "registerNow": "Hemen Kaydol",
       "dashboardLink": "Pano",
-      "emptyRegisterHint": "Henüz Yapılandırma Yok.",
       "apiKeyHint": "Bu Anahtar Yalnızca Seçilen Grup/Protokol Yapılandırmasına Yazılır.",
       "usageCheck": "Kullanımı Kontrol Et",
       "usageChecking": "Kontrol Ediliyor",
@@ -2450,15 +2440,12 @@
       "requests": "İstekler"
     },
     "picker": {
-      "featured": "Hızlı bağlantı",
-      "featuredBadge": "Önerilen",
-      "oneKey": "Tek anahtarla {{count}} protokol",
       "official": "Resmî API’ler",
       "custom": "Özel",
       "connect": "Bağla",
       "connected": "{{count}} bağlı",
       "onboardingTitle": "İlk yapay zekâ sağlayıcınızı bağlayın",
-      "moreQuickConnect": "Diğer hızlı bağlantı ortakları"
+      "relays": "Aktarma hizmetleri"
     }
   },
   "claude_reset": {

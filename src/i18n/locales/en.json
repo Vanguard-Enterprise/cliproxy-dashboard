@@ -919,7 +919,6 @@
     "kimi_ai_oauth_polling_error": "Failed to check authentication status:",
     "kimi_oauth_title": "Kimi China (kimi.com)",
     "kimi_oauth_button": "Log in to Kimi China",
-    "kimi_sign_up_button": "Sign Up Now",
     "kimi_oauth_hint": "For kimi.com (China) accounts only; international accounts use the kimi.ai entry.",
     "kimi_open_link": "Open Link",
     "kimi_copy_link": "Copy Link",
@@ -976,10 +975,6 @@
     "remote_access_disabled": "This login method is not available for remote access. Please access from localhost.",
     "kimi_oauth_name": "Kimi China",
     "kimi_ai_oauth_name": "Kimi International",
-    "sponsor_site_china": "China",
-    "sponsor_site_international": "International",
-    "sponsor_kimi_caption": "Device code sign-in · accounts are separate per site",
-    "sponsor_sign_up": "Join Open Platform",
     "method_device": "Device code",
     "method_browser": "Browser sign-in",
     "method_plugin": "Plugin",
@@ -1002,7 +997,6 @@
     "login_proxy_clear": "Clear",
     "login_proxy_invalid": "Invalid proxy URL. Use http, https, socks5 or socks5h with a host (socks5 needs a port), and no path or query.",
     "login_proxy_in_use": "Signing in through proxy",
-    "sign_up_prompt": "No account yet?",
     "copied": "Copied"
   },
   "stats": {
@@ -1444,7 +1438,6 @@
         "network": {
           "title": "Network Configuration",
           "proxy_url": "Proxy URL",
-          "proxy_url_sponsor_hint": "No suitable proxy?",
           "request_retry": "Request Retry Count",
           "max_retry_credentials": "Max Retry Credentials",
           "max_retry_credentials_hint": "Leave empty to keep it unset. Set to 0 or a negative integer to try all available credentials.",
@@ -2213,10 +2206,7 @@
     "sponsor": {
       "protocolSummary": "Anthropic / OpenAI / Gemini / Codex API (Responses)",
       "detailHint": "{{provider}} is persisted into the matching API key configs by protocol; this view manages them together.",
-      "registerLink": "Register here",
-      "registerNow": "Register now",
       "dashboardLink": "Dashboard",
-      "emptyRegisterHint": "No configuration yet.",
       "apiKeyHint": "This key is only written to the selected group/protocol config.",
       "usageCheck": "Check usage",
       "usageChecking": "Checking",
@@ -2450,15 +2440,12 @@
       "requests": "Requests"
     },
     "picker": {
-      "featured": "Quick connect",
-      "featuredBadge": "Recommended",
-      "oneKey": "One key for {{count}} protocols",
       "official": "Official APIs",
       "custom": "Custom",
       "connect": "Connect",
       "connected": "{{count}} connected",
       "onboardingTitle": "Connect your first AI provider",
-      "moreQuickConnect": "More quick-connect partners"
+      "relays": "Relay services"
     }
   },
   "claude_reset": {

@@ -912,7 +912,6 @@
     "kimi_ai_oauth_polling_error": "檢查驗證狀態失敗:",
     "kimi_oauth_title": "Kimi 中國站（kimi.com）",
     "kimi_oauth_button": "登入 Kimi 中國站",
-    "kimi_sign_up_button": "立即註冊",
     "kimi_oauth_hint": "僅限 kimi.com 中國站帳號；國際站帳號請使用 kimi.ai 入口。",
     "kimi_open_link": "開啟連結",
     "kimi_copy_link": "複製連結",
@@ -967,10 +966,6 @@
     "remote_access_disabled": "遠端存取不支援此登入方式，請從本地（localhost）存取",
     "kimi_oauth_name": "Kimi 中國站",
     "kimi_ai_oauth_name": "Kimi 國際站",
-    "sponsor_site_china": "中國站",
-    "sponsor_site_international": "國際站",
-    "sponsor_kimi_caption": "裝置碼登入 · 兩站帳號互不相通",
-    "sponsor_sign_up": "註冊開放平台",
     "method_device": "裝置碼",
     "method_browser": "瀏覽器授權",
     "method_plugin": "插件",
@@ -993,7 +988,6 @@
     "login_proxy_clear": "清除",
     "login_proxy_invalid": "代理 URL 無效。請使用 http、https、socks5 或 socks5h 並填寫主機（socks5 需要連接埠），不能包含路徑或查詢參數。",
     "login_proxy_in_use": "本次登入透過代理",
-    "sign_up_prompt": "還沒有帳號？",
     "copied": "已複製",
     "login_another_account": "登入另一個帳號",
     "view_auth_files": "查看驗證檔案"
@@ -1437,7 +1431,6 @@
         "network": {
           "title": "網路設定",
           "proxy_url": "代理 URL",
-          "proxy_url_sponsor_hint": "沒有合適的代理？",
           "request_retry": "請求重試次數",
           "max_retry_credentials": "最大重試憑證數",
           "max_retry_credentials_hint": "留空表示不設定；設為 0 或負整數表示嘗試所有可用憑證。",
@@ -2204,10 +2197,7 @@
     "sponsor": {
       "protocolSummary": "Anthropic / OpenAI / Gemini / Codex API (Responses)",
       "detailHint": "{{provider}} 會按協議分別寫入對應的 API Key 設定,此處只做聚合管理。",
-      "registerLink": "點此註冊",
-      "registerNow": "立即註冊",
       "dashboardLink": "控制面板",
-      "emptyRegisterHint": "尚未新增設定",
       "apiKeyHint": "此金鑰只會寫入目前選擇的分組/協議設定。",
       "usageCheck": "查詢額度",
       "usageChecking": "查詢中",
@@ -2441,15 +2431,12 @@
       "requests": "請求記錄"
     },
     "picker": {
-      "featured": "快速接入",
-      "featuredBadge": "推薦",
-      "oneKey": "一個 Key 接入 {{count}} 種協定",
       "official": "官方 API",
       "custom": "自訂",
       "connect": "接入",
       "connected": "已接入 {{count}}",
       "onboardingTitle": "接入第一個 AI 提供商",
-      "moreQuickConnect": "更多快速接入"
+      "relays": "中轉服務"
     }
   },
   "claude_reset": {

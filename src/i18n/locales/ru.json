@@ -933,7 +933,6 @@
     "kimi_ai_oauth_polling_error": "Не удалось проверить статус авторизации:",
     "kimi_oauth_title": "Kimi — китайский сайт (kimi.com)",
     "kimi_oauth_button": "Войти в Kimi China",
-    "kimi_sign_up_button": "Зарегистрироваться сейчас",
     "kimi_oauth_hint": "Только для аккаунтов kimi.com (Китай); для международных аккаунтов используйте вход kimi.ai.",
     "kimi_open_link": "Открыть ссылку",
     "kimi_copy_link": "Скопировать ссылку",
@@ -990,10 +989,6 @@
     "remote_access_disabled": "Этот способ входа недоступен при удалённом доступе. Подключитесь с localhost.",
     "kimi_oauth_name": "Kimi — Китай",
     "kimi_ai_oauth_name": "Kimi — международный",
-    "sponsor_site_china": "Китай",
-    "sponsor_site_international": "Международный",
-    "sponsor_kimi_caption": "Вход по коду устройства · аккаунты сайтов не связаны",
-    "sponsor_sign_up": "Регистрация",
     "method_device": "Код устройства",
     "method_browser": "Вход через браузер",
     "method_plugin": "Плагин",
@@ -1016,7 +1011,6 @@
     "login_proxy_clear": "Очистить",
     "login_proxy_invalid": "Недопустимый URL прокси. Укажите http, https, socks5 или socks5h с хостом (для socks5 нужен порт), без пути и параметров запроса.",
     "login_proxy_in_use": "Вход выполняется через прокси",
-    "sign_up_prompt": "Нет аккаунта?",
     "copied": "Скопировано"
   },
   "stats": {
@@ -1458,7 +1452,6 @@
         "network": {
           "title": "Сетевые настройки",
           "proxy_url": "URL прокси",
-          "proxy_url_sponsor_hint": "Нет подходящего прокси?",
           "request_retry": "Количество повторов запросов",
           "max_retry_credentials": "Максимум учётных данных для повторов",
           "max_retry_credentials_hint": "Оставьте пустым, чтобы не задавать поле. Значение 0 или отрицательное целое число позволяет перебрать все доступные учётные данные.",
@@ -2231,10 +2224,7 @@
     "sponsor": {
       "protocolSummary": "Anthropic / OpenAI / Gemini / Codex API (Responses)",
       "detailHint": "{{provider}} сохраняется в соответствующие конфигурации API key по протоколам; здесь они управляются вместе.",
-      "registerLink": "Зарегистрироваться",
-      "registerNow": "Зарегистрироваться сейчас",
       "dashboardLink": "Панель управления",
-      "emptyRegisterHint": "Конфигурации пока нет.",
       "apiKeyHint": "Этот ключ записывается только в выбранную группу/протокол.",
       "usageCheck": "Проверить квоту",
       "usageChecking": "Проверка",
@@ -2468,15 +2458,12 @@
       "requests": "Запросы"
     },
     "picker": {
-      "featured": "Быстрое подключение",
-      "featuredBadge": "Рекомендуем",
-      "oneKey": "Один ключ для {{count}} протоколов",
       "official": "Официальные API",
       "custom": "Свои",
       "connect": "Подключить",
       "connected": "Подключено: {{count}}",
       "onboardingTitle": "Подключите первого AI-провайдера",
-      "moreQuickConnect": "Другие партнёры быстрого подключения"
+      "relays": "Сервисы-ретрансляторы"
     }
   },
   "claude_reset": {

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useUnsavedChangesGuard } from '@/hooks/useUnsavedChangesGuard';
 import { useNotificationStore } from '@/stores';
 import { IconCheckCircle2, IconExternalLink, IconLoader2, IconPlus } from '@/components/ui/icons';
-import { APIKEY_FUN_AFFILIATE_URL, APIKEY_FUN_DASHBOARD_URL } from '../sponsor';
+import { APIKEY_FUN_DASHBOARD_URL } from '../sponsor';
 import { allSponsorProtocolsBlocked } from '../sponsorBundle';
 import { isSponsorPartialMutationError } from '../sponsorMutationRecovery';
 import type { ProviderEntryFormInput, ProviderResource } from '../types';
@@ -90,7 +90,6 @@ export function SponsorQuickStartPanel({
           <h2 id={titleId} className={styles.emptyTitle}>
             {t('providersPage.providerNames.apikeyFun')}
           </h2>
-          <span className={styles.emptyText}>{t('providersPage.sponsor.emptyRegisterHint')}</span>
           <div className={styles.emptyActions}>
             <button
               type="button"
@@ -101,25 +100,12 @@ export function SponsorQuickStartPanel({
               <IconPlus size={15} />
               <span>{t('providersPage.actions.new')}</span>
             </button>
-            <a
-              className={styles.linkPill}
-              href={APIKEY_FUN_AFFILIATE_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>{t('providersPage.sponsor.registerNow')}</span>
-              <IconExternalLink size={13} aria-hidden="true" />
-            </a>
           </div>
         </div>
       </section>
     );
   }
 
-  const actionHref = resource ? APIKEY_FUN_DASHBOARD_URL : APIKEY_FUN_AFFILIATE_URL;
-  const actionLabel = resource
-    ? t('providersPage.sponsor.dashboardLink')
-    : t('providersPage.sponsor.registerLink');
 
   return (
     <section className={styles.panel} aria-labelledby={titleId}>
@@ -128,10 +114,17 @@ export function SponsorQuickStartPanel({
         <h2 id={titleId} className={styles.title}>
           {t('providersPage.providerNames.apikeyFun')}
         </h2>
-        <a className={styles.linkPill} href={actionHref} target="_blank" rel="noreferrer">
-          <span>{actionLabel}</span>
-          <IconExternalLink size={13} aria-hidden="true" />
-        </a>
+        {resource ? (
+          <a
+            className={styles.linkPill}
+            href={APIKEY_FUN_DASHBOARD_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>{t('providersPage.sponsor.dashboardLink')}</span>
+            <IconExternalLink size={13} aria-hidden="true" />
+          </a>
+        ) : null}
       </div>
 
       <div className={styles.body}>

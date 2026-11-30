@@ -611,10 +611,10 @@ export function MainLayout() {
     : [];
 
   const isApiKeyFunConfigured = hasApiKeyFunConfig(config);
+  // Only shown once that provider is configured; the unconfigured entry was a sponsor promotion.
   const quickStartNavItem: SidebarNavLinkItem = {
     path: '/quick-start',
-    label: isApiKeyFunConfigured ? APIKEY_FUN_DISPLAY_NAME : undefined,
-    labelKey: isApiKeyFunConfigured ? undefined : 'nav.quick_start',
+    label: APIKEY_FUN_DISPLAY_NAME,
     metaKey: 'nav_meta.quick_start',
     icon: sidebarIcons.quickStart,
   };
@@ -630,7 +630,6 @@ export function MainLayout() {
           metaKey: 'nav_meta.dashboard',
           icon: sidebarIcons.dashboard,
         },
-        ...(!isApiKeyFunConfigured ? [quickStartNavItem] : []),
       ],
     },
     {
